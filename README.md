@@ -1,14 +1,18 @@
-# Welcome to your  project
+# Opporvanta
+
+Implement exactly the screenshot and nothing else
 
 This project was built with [](https://.dev).
 
+**Live app**: https://opporvanta..app
+
 ## Build with 
 
-Open your project in the [ editor](https://.dev) and keep building.
+Continue developing this project in the [ editor](https://.dev/projects/ab9d6bf6-6792-45aa-a2db-07fdae2ee070).
 
 - **Ship faster**: describe what you want to build and  handles the code.
-- **Stay in sync**: connect the project to GitHub and every change made in  is committed straight to your repository.
-- **Full ownership**: this code is yours. Push to your repository and your changes sync back into , ready for your next prompt.
+- **Stay in sync**: every change made in  is committed straight to this repository.
+- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into , ready for your next prompt.
 
 ## Development
 
@@ -20,10 +24,3 @@ cd <repository-name>
 npm i
 npm run dev
 ```
-
-## Built with
-
-- TanStack Start
-- TypeScript
-- React
-- Tailwind CSS
