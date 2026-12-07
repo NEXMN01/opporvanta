@@ -10,33 +10,310 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AboutRouteImport } from './routes/about'
+import { Route as CareerRouteImport } from './routes/career'
+import { Route as ContactRouteImport } from './routes/contact'
+import { Route as DashboardRouteImport } from './routes/dashboard'
+import { Route as DisclaimerRouteImport } from './routes/disclaimer'
+import { Route as FellowshipsRouteImport } from './routes/fellowships'
+import { Route as GrantsRouteImport } from './routes/grants'
+import { Route as HelpRouteImport } from './routes/help'
+import { Route as InternshipsRouteImport } from './routes/internships'
+import { Route as JobsRouteImport } from './routes/jobs'
+import { Route as LearningRouteImport } from './routes/learning'
+import { Route as OpportunitiesRouteImport } from './routes/opportunities'
+import { Route as OtherOpportunitiesRouteImport } from './routes/other-opportunities'
+import { Route as PrivacyRouteImport } from './routes/privacy'
+import { Route as RegisterRouteImport } from './routes/register'
+import { Route as ReportAnIssueRouteImport } from './routes/report-an-issue'
+import { Route as ResourcesRouteImport } from './routes/resources'
+import { Route as ScholarshipsRouteImport } from './routes/scholarships'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as SubmitOpportunityRouteImport } from './routes/submit-opportunity'
+import { Route as TermsRouteImport } from './routes/terms'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AboutRoute = AboutRouteImport.update({
+  id: '/about',
+  path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CareerRoute = CareerRouteImport.update({
+  id: '/career',
+  path: '/career',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DashboardRoute = DashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DisclaimerRoute = DisclaimerRouteImport.update({
+  id: '/disclaimer',
+  path: '/disclaimer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FellowshipsRoute = FellowshipsRouteImport.update({
+  id: '/fellowships',
+  path: '/fellowships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const GrantsRoute = GrantsRouteImport.update({
+  id: '/grants',
+  path: '/grants',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelpRoute = HelpRouteImport.update({
+  id: '/help',
+  path: '/help',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const InternshipsRoute = InternshipsRouteImport.update({
+  id: '/internships',
+  path: '/internships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const JobsRoute = JobsRouteImport.update({
+  id: '/jobs',
+  path: '/jobs',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LearningRoute = LearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesRoute = OpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OtherOpportunitiesRoute = OtherOpportunitiesRouteImport.update({
+  id: '/other-opportunities',
+  path: '/other-opportunities',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PrivacyRoute = PrivacyRouteImport.update({
+  id: '/privacy',
+  path: '/privacy',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RegisterRoute = RegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ReportAnIssueRoute = ReportAnIssueRouteImport.update({
+  id: '/report-an-issue',
+  path: '/report-an-issue',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResourcesRoute = ResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ScholarshipsRoute = ScholarshipsRouteImport.update({
+  id: '/scholarships',
+  path: '/scholarships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SubmitOpportunityRoute = SubmitOpportunityRouteImport.update({
+  id: '/submit-opportunity',
+  path: '/submit-opportunity',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TermsRoute = TermsRouteImport.update({
+  id: '/terms',
+  path: '/terms',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career': typeof CareerRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/fellowships': typeof FellowshipsRoute
+  '/grants': typeof GrantsRoute
+  '/help': typeof HelpRoute
+  '/internships': typeof InternshipsRoute
+  '/jobs': typeof JobsRoute
+  '/learning': typeof LearningRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/other-opportunities': typeof OtherOpportunitiesRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/report-an-issue': typeof ReportAnIssueRoute
+  '/resources': typeof ResourcesRoute
+  '/scholarships': typeof ScholarshipsRoute
+  '/sign-in': typeof SignInRoute
+  '/submit-opportunity': typeof SubmitOpportunityRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career': typeof CareerRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/fellowships': typeof FellowshipsRoute
+  '/grants': typeof GrantsRoute
+  '/help': typeof HelpRoute
+  '/internships': typeof InternshipsRoute
+  '/jobs': typeof JobsRoute
+  '/learning': typeof LearningRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/other-opportunities': typeof OtherOpportunitiesRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/report-an-issue': typeof ReportAnIssueRoute
+  '/resources': typeof ResourcesRoute
+  '/scholarships': typeof ScholarshipsRoute
+  '/sign-in': typeof SignInRoute
+  '/submit-opportunity': typeof SubmitOpportunityRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/about': typeof AboutRoute
+  '/career': typeof CareerRoute
+  '/contact': typeof ContactRoute
+  '/dashboard': typeof DashboardRoute
+  '/disclaimer': typeof DisclaimerRoute
+  '/fellowships': typeof FellowshipsRoute
+  '/grants': typeof GrantsRoute
+  '/help': typeof HelpRoute
+  '/internships': typeof InternshipsRoute
+  '/jobs': typeof JobsRoute
+  '/learning': typeof LearningRoute
+  '/opportunities': typeof OpportunitiesRoute
+  '/other-opportunities': typeof OtherOpportunitiesRoute
+  '/privacy': typeof PrivacyRoute
+  '/register': typeof RegisterRoute
+  '/report-an-issue': typeof ReportAnIssueRoute
+  '/resources': typeof ResourcesRoute
+  '/scholarships': typeof ScholarshipsRoute
+  '/sign-in': typeof SignInRoute
+  '/submit-opportunity': typeof SubmitOpportunityRoute
+  '/terms': typeof TermsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/about'
+    | '/career'
+    | '/contact'
+    | '/dashboard'
+    | '/disclaimer'
+    | '/fellowships'
+    | '/grants'
+    | '/help'
+    | '/internships'
+    | '/jobs'
+    | '/learning'
+    | '/opportunities'
+    | '/other-opportunities'
+    | '/privacy'
+    | '/register'
+    | '/report-an-issue'
+    | '/resources'
+    | '/scholarships'
+    | '/sign-in'
+    | '/submit-opportunity'
+    | '/terms'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/about'
+    | '/career'
+    | '/contact'
+    | '/dashboard'
+    | '/disclaimer'
+    | '/fellowships'
+    | '/grants'
+    | '/help'
+    | '/internships'
+    | '/jobs'
+    | '/learning'
+    | '/opportunities'
+    | '/other-opportunities'
+    | '/privacy'
+    | '/register'
+    | '/report-an-issue'
+    | '/resources'
+    | '/scholarships'
+    | '/sign-in'
+    | '/submit-opportunity'
+    | '/terms'
+  id:
+    | '__root__'
+    | '/'
+    | '/about'
+    | '/career'
+    | '/contact'
+    | '/dashboard'
+    | '/disclaimer'
+    | '/fellowships'
+    | '/grants'
+    | '/help'
+    | '/internships'
+    | '/jobs'
+    | '/learning'
+    | '/opportunities'
+    | '/other-opportunities'
+    | '/privacy'
+    | '/register'
+    | '/report-an-issue'
+    | '/resources'
+    | '/scholarships'
+    | '/sign-in'
+    | '/submit-opportunity'
+    | '/terms'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AboutRoute: typeof AboutRoute
+  CareerRoute: typeof CareerRoute
+  ContactRoute: typeof ContactRoute
+  DashboardRoute: typeof DashboardRoute
+  DisclaimerRoute: typeof DisclaimerRoute
+  FellowshipsRoute: typeof FellowshipsRoute
+  GrantsRoute: typeof GrantsRoute
+  HelpRoute: typeof HelpRoute
+  InternshipsRoute: typeof InternshipsRoute
+  JobsRoute: typeof JobsRoute
+  LearningRoute: typeof LearningRoute
+  OpportunitiesRoute: typeof OpportunitiesRoute
+  OtherOpportunitiesRoute: typeof OtherOpportunitiesRoute
+  PrivacyRoute: typeof PrivacyRoute
+  RegisterRoute: typeof RegisterRoute
+  ReportAnIssueRoute: typeof ReportAnIssueRoute
+  ResourcesRoute: typeof ResourcesRoute
+  ScholarshipsRoute: typeof ScholarshipsRoute
+  SignInRoute: typeof SignInRoute
+  SubmitOpportunityRoute: typeof SubmitOpportunityRoute
+  TermsRoute: typeof TermsRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +325,179 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/about': {
+      id: '/about'
+      path: '/about'
+      fullPath: '/about'
+      preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/career': {
+      id: '/career'
+      path: '/career'
+      fullPath: '/career'
+      preLoaderRoute: typeof CareerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dashboard': {
+      id: '/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof DashboardRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/disclaimer': {
+      id: '/disclaimer'
+      path: '/disclaimer'
+      fullPath: '/disclaimer'
+      preLoaderRoute: typeof DisclaimerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fellowships': {
+      id: '/fellowships'
+      path: '/fellowships'
+      fullPath: '/fellowships'
+      preLoaderRoute: typeof FellowshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/grants': {
+      id: '/grants'
+      path: '/grants'
+      fullPath: '/grants'
+      preLoaderRoute: typeof GrantsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/help': {
+      id: '/help'
+      path: '/help'
+      fullPath: '/help'
+      preLoaderRoute: typeof HelpRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/internships': {
+      id: '/internships'
+      path: '/internships'
+      fullPath: '/internships'
+      preLoaderRoute: typeof InternshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/jobs': {
+      id: '/jobs'
+      path: '/jobs'
+      fullPath: '/jobs'
+      preLoaderRoute: typeof JobsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/learning': {
+      id: '/learning'
+      path: '/learning'
+      fullPath: '/learning'
+      preLoaderRoute: typeof LearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities': {
+      id: '/opportunities'
+      path: '/opportunities'
+      fullPath: '/opportunities'
+      preLoaderRoute: typeof OpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/other-opportunities': {
+      id: '/other-opportunities'
+      path: '/other-opportunities'
+      fullPath: '/other-opportunities'
+      preLoaderRoute: typeof OtherOpportunitiesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/privacy': {
+      id: '/privacy'
+      path: '/privacy'
+      fullPath: '/privacy'
+      preLoaderRoute: typeof PrivacyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/register': {
+      id: '/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof RegisterRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/report-an-issue': {
+      id: '/report-an-issue'
+      path: '/report-an-issue'
+      fullPath: '/report-an-issue'
+      preLoaderRoute: typeof ReportAnIssueRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/resources': {
+      id: '/resources'
+      path: '/resources'
+      fullPath: '/resources'
+      preLoaderRoute: typeof ResourcesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/scholarships': {
+      id: '/scholarships'
+      path: '/scholarships'
+      fullPath: '/scholarships'
+      preLoaderRoute: typeof ScholarshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/submit-opportunity': {
+      id: '/submit-opportunity'
+      path: '/submit-opportunity'
+      fullPath: '/submit-opportunity'
+      preLoaderRoute: typeof SubmitOpportunityRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/terms': {
+      id: '/terms'
+      path: '/terms'
+      fullPath: '/terms'
+      preLoaderRoute: typeof TermsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AboutRoute: AboutRoute,
+  CareerRoute: CareerRoute,
+  ContactRoute: ContactRoute,
+  DashboardRoute: DashboardRoute,
+  DisclaimerRoute: DisclaimerRoute,
+  FellowshipsRoute: FellowshipsRoute,
+  GrantsRoute: GrantsRoute,
+  HelpRoute: HelpRoute,
+  InternshipsRoute: InternshipsRoute,
+  JobsRoute: JobsRoute,
+  LearningRoute: LearningRoute,
+  OpportunitiesRoute: OpportunitiesRoute,
+  OtherOpportunitiesRoute: OtherOpportunitiesRoute,
+  PrivacyRoute: PrivacyRoute,
+  RegisterRoute: RegisterRoute,
+  ReportAnIssueRoute: ReportAnIssueRoute,
+  ResourcesRoute: ResourcesRoute,
+  ScholarshipsRoute: ScholarshipsRoute,
+  SignInRoute: SignInRoute,
+  SubmitOpportunityRoute: SubmitOpportunityRoute,
+  TermsRoute: TermsRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

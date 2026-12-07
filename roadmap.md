@@ -1,0 +1,5 @@
+# Phase 1 roadmap
+- [x] Establish brand system and shared public layout.
+- [x] Build homepage and initial public pages with honest empty states.
+- [x] Verify navigation and desktop/mobile layouts; write PROGRESS.md.
+- [x] Integrate the supplied Dynamic Blue Orbit Emblem without redesigning it.

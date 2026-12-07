@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project architecture
+- Keep public page definitions in a shared browser-safe module and distinct TanStack route files per page; this gives each page its own metadata without duplicate layouts.
+- Mount the public shell once around the root Outlet; modules can evolve independently in later phases.
+- Phase 1 contains no records, persistence, simulated submissions or authentication; availability notices prevent unfinished services from being mistaken for working ones.
+- Use TanStack server functions rather than Edge Functions for future app-internal backend logic, matching the supported runtime.
