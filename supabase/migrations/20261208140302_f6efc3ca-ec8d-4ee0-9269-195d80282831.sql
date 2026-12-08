@@ -1,0 +1,2 @@
+DROP POLICY "Anyone views images" ON storage.objects;
+CREATE POLICY "Staff or org members view images" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'public-images' AND (public.is_staff(auth.uid()) OR ((storage.foldername(name))[1] = 'organizations' AND public.is_org_member(auth.uid(), ((storage.foldername(name))[2])::uuid))));
