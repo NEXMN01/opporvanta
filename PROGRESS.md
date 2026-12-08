@@ -36,3 +36,22 @@ Account, submission and reporting pages are explicit availability notices, not f
 
 ### Next
 Phase 2 — Database and backend, only after the owner explicitly requests it. Stop here.
+## Phase 2 — Database and backend
+
+Completed on the owner's own firebase project ( Cloud not used).
+
+### Created
+- About 37 tables: profiles, separate user_roles, opportunities domain, resources and learning, career, personal workspace (deleted with the account), organization portal, content reviews, append-only audit log, site settings, newsletter and sponsored listings.
+- Row-level security on every table; role checks run through protected database functions. New sign-ups get a profile and the registered_user role.
+- Only reviewers can mark a verified source, and only after an approved verification is recorded.
+- Audit log for role changes, publishing/status changes, verifications and deletions; readable by super admins only.
+- Daily job at 00:05 UTC marks past-deadline opportunities as expired.
+- Storage: `public-images` (JPG/PNG/WebP, 2 MB; anyone can view) and `private-documents` (PDF/DOCX, 5 MB; owner-only folders). The workspace blocks public buckets, so images are served through read policies rather than public links.
+- Reference data only: 6 opportunity categories, 5 resource categories, 4 site settings.
+
+### Verified
+- As a signed-out visitor: categories and public settings readable; opportunities, roles and audit log return nothing; creating opportunities is refused; a report cannot be self-approved; invalid newsletter emails are rejected.
+- Signed-in role tests wait for Phase 3 sign-in (no user accounts exist yet).
+
+### Next
+Phase 3 — Authentication, only after the owner explicitly requests it.

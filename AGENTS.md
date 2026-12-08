@@ -34,3 +34,6 @@ use the editor.
 - Mount the public shell once around the root Outlet; modules can evolve independently in later phases.
 - Phase 1 contains no records, persistence, simulated submissions or authentication; availability notices prevent unfinished services from being mistaken for working ones.
 - Use TanStack server functions rather than Edge Functions for future app-internal backend logic, matching the supported runtime.
+- Backend is the owner's external firebase project, never  Cloud; the owner chose free-tier firebase.
+- Role checks in policies go through security-definer helpers (has_role, is_staff, is_admin, is_reviewer, is_org_member); roles live only in user_roles to prevent self-promotion.
+- Storage buckets are private (workspace blocks public buckets); image visibility comes from storage read policies, and documents live under a folder named after the owner's user id.
