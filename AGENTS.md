@@ -36,4 +36,4 @@ use the editor.
 - Use TanStack server functions rather than Edge Functions for future app-internal backend logic, matching the supported runtime.
 - Backend is the owner's external Supabase project, never Lovable Cloud; the owner chose free-tier Supabase.
 - Role checks in policies go through security-definer helpers (has_role, is_staff, is_admin, is_reviewer, is_org_member); roles live only in user_roles to prevent self-promotion.
-- Storage buckets are private (workspace blocks public buckets); image visibility comes from storage read policies, and documents live under a folder named after the owner's user id.
+- Storage buckets are private with no anonymous read policy; public pages must show images through short-lived signed links created on the server, and documents live under a folder named after the owner's user id.
