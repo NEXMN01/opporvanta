@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.guard_opportunity() FROM public, anon, authenticated;
