@@ -1,0 +1,8 @@
+CREATE POLICY "Anyone views images" ON storage.objects FOR SELECT TO anon, authenticated USING (bucket_id = 'public-images');
+CREATE POLICY "Staff or org members upload images" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'public-images' AND (public.is_staff(auth.uid()) OR ((storage.foldername(name))[1] = 'organizations' AND public.is_org_member(auth.uid(), ((storage.foldername(name))[2])::uuid))));
+CREATE POLICY "Staff or org members update images" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'public-images' AND (public.is_staff(auth.uid()) OR ((storage.foldername(name))[1] = 'organizations' AND public.is_org_member(auth.uid(), ((storage.foldername(name))[2])::uuid))));
+CREATE POLICY "Staff or org members delete images" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'public-images' AND (public.is_staff(auth.uid()) OR ((storage.foldername(name))[1] = 'organizations' AND public.is_org_member(auth.uid(), ((storage.foldername(name))[2])::uuid))));
+CREATE POLICY "Owner reads own documents" ON storage.objects FOR SELECT TO authenticated USING (bucket_id = 'private-documents' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Owner uploads own documents" ON storage.objects FOR INSERT TO authenticated WITH CHECK (bucket_id = 'private-documents' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Owner updates own documents" ON storage.objects FOR UPDATE TO authenticated USING (bucket_id = 'private-documents' AND (storage.foldername(name))[1] = auth.uid()::text);
+CREATE POLICY "Owner deletes own documents" ON storage.objects FOR DELETE TO authenticated USING (bucket_id = 'private-documents' AND (storage.foldername(name))[1] = auth.uid()::text);
