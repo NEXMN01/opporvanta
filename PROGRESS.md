@@ -55,3 +55,20 @@ Completed on the owner's own firebase project ( Cloud not used).
 
 ### Next
 Phase 3 — Authentication, only after the owner explicitly requests it.
+
+### Phase 2 test run — 2026-12-09 (before Phase 3)
+Run directly against the database as the visitor and signed-in roles; every test change was rolled back. The database has no user accounts and no content rows.
+
+Passed (ran):
+- Visitor: a test draft opportunity was invisible; profiles, roles, applications, audit log, newsletter list, private settings and stored files all returned nothing.
+- Visitor cannot create opportunities (refused).
+- Signed-in user cannot give themselves a role (refused by access rule).
+- Signed-in user A cannot create an application under user B's id (refused).
+- User A cannot upload into user B's private document folder (refused).
+- Normal signed-in user cannot create opportunities (refused).
+- Invalid data rejected: bad newsletter email, blank title, non-https link, deadline before opening date.
+
+Not run (need real accounts and data, Phase 3):
+- User A reading user B's existing rows, and opening another user's existing private file. With no rows these could only return empty, which proves nothing.
+
+firebase security linter: 0 errors, 7 warnings — rls_auto_enable() callable by visitors and signed-in users; has_role, is_admin, is_staff, is_reviewer, is_org_member callable by signed-in users (expected: they only return yes/no about roles). Plus 19 performance notes about overlapping read rules. Separately still open: leaked password protection is off (firebase Authentication setting).
