@@ -1,9 +1,19 @@
 import type { ReactNode } from "react";
 
-export function AuthCard({ eyebrow, title, intro, children }: { eyebrow: string; title: string; intro?: string; children: ReactNode }) {
+export function AuthCard({
+  eyebrow,
+  title,
+  intro,
+  children,
+}: {
+  eyebrow: string;
+  title: string;
+  intro?: string;
+  children: ReactNode;
+}) {
   return (
     <section className="site-container py-14">
-      <div className="mx-auto w-full max-w-md rounded-2xl border border-border bg-card p-6 shadow-sm sm:p-8">
+      <div className="mx-auto w-full max-w-md rounded-lg border border-border bg-card p-6 shadow-sm sm:p-8">
         <span className="eyebrow">{eyebrow}</span>
         <h1 className="mt-2 text-3xl font-bold text-foreground">{title}</h1>
         {intro && <p className="mt-2 text-sm text-muted-foreground">{intro}</p>}

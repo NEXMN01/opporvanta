@@ -10,11 +10,13 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as CareerRouteImport } from './routes/career'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
 import { Route as FellowshipsRouteImport } from './routes/fellowships'
+import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GrantsRouteImport } from './routes/grants'
 import { Route as HelpRouteImport } from './routes/help'
 import { Route as InternshipsRouteImport } from './routes/internships'
@@ -25,15 +27,21 @@ import { Route as OtherOpportunitiesRouteImport } from './routes/other-opportuni
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ReportAnIssueRouteImport } from './routes/report-an-issue'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as ResourcesRouteImport } from './routes/resources'
 import { Route as ScholarshipsRouteImport } from './routes/scholarships'
 import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SubmitOpportunityRouteImport } from './routes/submit-opportunity'
 import { Route as TermsRouteImport } from './routes/terms'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AboutRoute = AboutRouteImport.update({
@@ -59,6 +67,11 @@ const DisclaimerRoute = DisclaimerRouteImport.update({
 const FellowshipsRoute = FellowshipsRouteImport.update({
   id: '/fellowships',
   path: '/fellowships',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
+  id: '/forgot-password',
+  path: '/forgot-password',
   getParentRoute: () => rootRouteImport,
 } as any)
 const GrantsRoute = GrantsRouteImport.update({
@@ -111,6 +124,11 @@ const ReportAnIssueRoute = ReportAnIssueRouteImport.update({
   path: '/report-an-issue',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ResourcesRoute = ResourcesRouteImport.update({
   id: '/resources',
   path: '/resources',
@@ -136,6 +154,11 @@ const TermsRoute = TermsRouteImport.update({
   path: '/terms',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -144,6 +167,7 @@ export interface FileRoutesByFullPath {
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/fellowships': typeof FellowshipsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/grants': typeof GrantsRoute
   '/help': typeof HelpRoute
   '/internships': typeof InternshipsRoute
@@ -154,11 +178,13 @@ export interface FileRoutesByFullPath {
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/report-an-issue': typeof ReportAnIssueRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/scholarships': typeof ScholarshipsRoute
   '/sign-in': typeof SignInRoute
   '/submit-opportunity': typeof SubmitOpportunityRoute
   '/terms': typeof TermsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -167,6 +193,7 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/fellowships': typeof FellowshipsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/grants': typeof GrantsRoute
   '/help': typeof HelpRoute
   '/internships': typeof InternshipsRoute
@@ -177,20 +204,24 @@ export interface FileRoutesByTo {
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/report-an-issue': typeof ReportAnIssueRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/scholarships': typeof ScholarshipsRoute
   '/sign-in': typeof SignInRoute
   '/submit-opportunity': typeof SubmitOpportunityRoute
   '/terms': typeof TermsRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
   '/disclaimer': typeof DisclaimerRoute
   '/fellowships': typeof FellowshipsRoute
+  '/forgot-password': typeof ForgotPasswordRoute
   '/grants': typeof GrantsRoute
   '/help': typeof HelpRoute
   '/internships': typeof InternshipsRoute
@@ -201,11 +232,13 @@ export interface FileRoutesById {
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
   '/report-an-issue': typeof ReportAnIssueRoute
+  '/reset-password': typeof ResetPasswordRoute
   '/resources': typeof ResourcesRoute
   '/scholarships': typeof ScholarshipsRoute
   '/sign-in': typeof SignInRoute
   '/submit-opportunity': typeof SubmitOpportunityRoute
   '/terms': typeof TermsRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -216,6 +249,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/disclaimer'
     | '/fellowships'
+    | '/forgot-password'
     | '/grants'
     | '/help'
     | '/internships'
@@ -226,11 +260,13 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/register'
     | '/report-an-issue'
+    | '/reset-password'
     | '/resources'
     | '/scholarships'
     | '/sign-in'
     | '/submit-opportunity'
     | '/terms'
+    | '/dashboard'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -239,6 +275,7 @@ export interface FileRouteTypes {
     | '/contact'
     | '/disclaimer'
     | '/fellowships'
+    | '/forgot-password'
     | '/grants'
     | '/help'
     | '/internships'
@@ -249,19 +286,23 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/register'
     | '/report-an-issue'
+    | '/reset-password'
     | '/resources'
     | '/scholarships'
     | '/sign-in'
     | '/submit-opportunity'
     | '/terms'
+    | '/dashboard'
   id:
     | '__root__'
     | '/'
+    | '/_authenticated'
     | '/about'
     | '/career'
     | '/contact'
     | '/disclaimer'
     | '/fellowships'
+    | '/forgot-password'
     | '/grants'
     | '/help'
     | '/internships'
@@ -272,20 +313,24 @@ export interface FileRouteTypes {
     | '/privacy'
     | '/register'
     | '/report-an-issue'
+    | '/reset-password'
     | '/resources'
     | '/scholarships'
     | '/sign-in'
     | '/submit-opportunity'
     | '/terms'
+    | '/_authenticated/dashboard'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   CareerRoute: typeof CareerRoute
   ContactRoute: typeof ContactRoute
   DisclaimerRoute: typeof DisclaimerRoute
   FellowshipsRoute: typeof FellowshipsRoute
+  ForgotPasswordRoute: typeof ForgotPasswordRoute
   GrantsRoute: typeof GrantsRoute
   HelpRoute: typeof HelpRoute
   InternshipsRoute: typeof InternshipsRoute
@@ -296,6 +341,7 @@ export interface RootRouteChildren {
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
   ReportAnIssueRoute: typeof ReportAnIssueRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
   ResourcesRoute: typeof ResourcesRoute
   ScholarshipsRoute: typeof ScholarshipsRoute
   SignInRoute: typeof SignInRoute
@@ -310,6 +356,13 @@ declare module '@tanstack/react-router' {
       path: '/'
       fullPath: '/'
       preLoaderRoute: typeof IndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/about': {
@@ -345,6 +398,13 @@ declare module '@tanstack/react-router' {
       path: '/fellowships'
       fullPath: '/fellowships'
       preLoaderRoute: typeof FellowshipsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/forgot-password': {
+      id: '/forgot-password'
+      path: '/forgot-password'
+      fullPath: '/forgot-password'
+      preLoaderRoute: typeof ForgotPasswordRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/grants': {
@@ -417,6 +477,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ReportAnIssueRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/resources': {
       id: '/resources'
       path: '/resources'
@@ -452,16 +519,36 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof TermsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   CareerRoute: CareerRoute,
   ContactRoute: ContactRoute,
   DisclaimerRoute: DisclaimerRoute,
   FellowshipsRoute: FellowshipsRoute,
+  ForgotPasswordRoute: ForgotPasswordRoute,
   GrantsRoute: GrantsRoute,
   HelpRoute: HelpRoute,
   InternshipsRoute: InternshipsRoute,
@@ -472,6 +559,7 @@ const rootRouteChildren: RootRouteChildren = {
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
   ReportAnIssueRoute: ReportAnIssueRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
   ResourcesRoute: ResourcesRoute,
   ScholarshipsRoute: ScholarshipsRoute,
   SignInRoute: SignInRoute,

@@ -18,11 +18,11 @@ const content: Record<string, { heading: string; text: string }[]> = {
   privacy: [
     {
       heading: "The current website",
-      text: "This foundation release does not offer registration, newsletter subscriptions, document uploads or stored applications. Search keywords are included in the page URL, so do not enter personal or sensitive information.",
+      text: "Accounts store your email, password securely through Supabase Auth, full name, optional country and bio, and assigned roles. You can update your profile or permanently delete your account from My Account. Newsletter subscriptions, document uploads and application tracking have not launched. Search keywords are included in the page URL; do not enter sensitive information.",
     },
     {
       heading: "Third-party services",
-      text: "Website hosting may process technical request information to deliver and secure the site. Fonts are loaded from Google Fonts. External websites have their own privacy policies. Additional notices will be published before accounts or other data-collection services launch.",
+      text: "Website hosting may process technical request information to deliver and secure the site. Fonts are loaded from Google Fonts. External websites have their own privacy policies. Account information is stored in the owner’s Supabase project. Published contributions and security audit records may remain after account deletion; personal workspace records and private documents are removed.",
     },
   ],
   terms: [
