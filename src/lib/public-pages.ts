@@ -152,19 +152,19 @@ export const pageDefinitions = {
   "sign-in": {
     title: "Sign In",
     eyebrow: "YOUR OPPORVANTA WORKSPACE",
-    description: "Account access is not yet available.",
+    description: "Sign in securely to your OPPORVANTA account.",
     kind: "account",
   },
   register: {
     title: "Register",
     eyebrow: "YOUR NEXT CHAPTER",
-    description: "Registration is not yet available. Public browsing remains open to everyone.",
+    description: "Create a free OPPORVANTA account. Public browsing remains open to everyone.",
     kind: "account",
   },
   dashboard: {
-    title: "My Dashboard",
+    title: "My Account",
     eyebrow: "YOUR PERSONAL WORKSPACE",
-    description: "Saved opportunities and application tracking will be available in a later phase.",
+    description: "Manage your profile and account permissions securely.",
     kind: "account",
   },
 } as const;

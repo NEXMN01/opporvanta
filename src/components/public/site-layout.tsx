@@ -9,6 +9,7 @@ import {
   DropdownMenuItem,
 } from "@/components/ui/dropdown-menu";
 import logo from "@/assets/opporvanta-logo.png.asset.json";
+import { useAuth } from "@/hooks/use-auth";
 import { categories } from "@/lib/public-pages";
 const navigation = [
   { label: "Official Resources", to: "/resources" },
@@ -18,6 +19,7 @@ const navigation = [
 export function SiteLayout({ children }: { children: ReactNode }) {
   const [open, setOpen] = useState(false);
   const location = useLocation();
+  const { session, loading } = useAuth();
   return (
     <>
       <a href="#main" className="skip-link">
@@ -101,13 +103,17 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               </Link>
             </Button>
             <Button variant="ghost" asChild className="signin-link">
-              <Link to="/sign-in">Sign In</Link>
-            </Button>
-            <Button asChild className="register-link">
-              <Link to="/register">
-                Register <ArrowUpRight />
+              <Link to={session ? "/dashboard" : "/sign-in"}>
+                {session ? "My account" : "Sign In"}
               </Link>
             </Button>
+            {!session && !loading && (
+              <Button asChild className="register-link">
+                <Link to="/register">
+                  Register <ArrowUpRight />
+                </Link>
+              </Button>
+            )}
             <Button
               variant="ghost"
               size="icon"
@@ -142,8 +148,10 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <Link to="/about">About</Link>
             <Link to="/contact">Contact</Link>
             <Link to="/submit-opportunity">Submit an Opportunity</Link>
-            <Link to="/sign-in">Sign In</Link>
-            <Link to="/register">Register</Link>
+            <Link to={session ? "/dashboard" : "/sign-in"}>
+              {session ? "My account" : "Sign In"}
+            </Link>
+            {!session && <Link to="/register">Register</Link>}
             <Link to="/dashboard">My Dashboard</Link>
           </nav>
         )}

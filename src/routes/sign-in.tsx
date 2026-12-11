@@ -45,12 +45,17 @@ function SignInPage() {
       return;
     }
     setBusy(true);
-    const { error: err } = await firebase.auth.signInWithPassword({ email: email.trim(), password });
+    const { error: err } = await firebase.auth.signInWithPassword({
+      email: email.trim(),
+      password,
+    });
     setBusy(false);
     if (err) {
       if (/not confirmed/i.test(err.message)) {
         setUnconfirmed(true);
-        setError("Please confirm your email address first. Check your inbox for the verification link.");
+        setError(
+          "Please confirm your email address first. Check your inbox for the verification link.",
+        );
       } else {
         setError("The email or password is incorrect.");
       }
@@ -65,41 +70,72 @@ function SignInPage() {
       options: { emailRedirectTo: `${window.location.origin}/sign-in` },
     });
     setBusy(false);
-    if (err) setError("We couldn't resend the email right now. Please wait a few minutes and try again.");
+    if (err)
+      setError("We couldn't resend the email right now. Please wait a few minutes and try again.");
     else setNotice("A new verification email has been sent.");
   }
 
   return (
-    <AuthCard eyebrow="YOUR OPPORVANTA WORKSPACE" title="Sign in" intro="Public pages stay open without an account.">
+    <AuthCard
+      eyebrow="YOUR OPPORVANTA WORKSPACE"
+      title="Sign in"
+      intro="Public pages stay open without an account."
+    >
       {error && <FormNotice tone="error">{error}</FormNotice>}
       {notice && <FormNotice tone="success">{notice}</FormNotice>}
       <form onSubmit={onSubmit} noValidate className="space-y-4">
         <div>
           <Label htmlFor="email">Email</Label>
-          <Input id="email" type="email" autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} aria-invalid={!!emailError} aria-describedby="email-error" />
+          <Input
+            id="email"
+            type="email"
+            autoComplete="email"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            aria-invalid={!!emailError}
+            aria-describedby="email-error"
+          />
           <FieldError id="email-error" message={emailError} />
         </div>
         <div>
           <div className="flex items-center justify-between">
             <Label htmlFor="password">Password</Label>
-            <Link to="/forgot-password" className="text-sm font-medium text-primary underline-offset-4 hover:underline">
+            <Link
+              to="/forgot-password"
+              className="text-sm font-medium text-primary underline-offset-4 hover:underline"
+            >
               Forgot password?
             </Link>
           </div>
-          <Input id="password" type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+          <Input
+            id="password"
+            type="password"
+            autoComplete="current-password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+          />
         </div>
         <Button type="submit" className="w-full" disabled={busy}>
           {busy ? "Signing in…" : "Sign in"}
         </Button>
         {unconfirmed && (
-          <Button type="button" variant="outline" className="w-full" onClick={resend} disabled={busy}>
+          <Button
+            type="button"
+            variant="outline"
+            className="w-full"
+            onClick={resend}
+            disabled={busy}
+          >
             Resend verification email
           </Button>
         )}
       </form>
       <p className="mt-6 text-sm text-muted-foreground">
         New to OPPORVANTA?{" "}
-        <Link to="/register" className="font-medium text-primary underline-offset-4 hover:underline">
+        <Link
+          to="/register"
+          className="font-medium text-primary underline-offset-4 hover:underline"
+        >
           Create an account
         </Link>
       </p>

@@ -37,3 +37,7 @@ use the editor.
 - Backend is the owner's external firebase project, never  Cloud; the owner chose free-tier firebase.
 - Role checks in policies go through security-definer helpers (has_role, is_staff, is_admin, is_reviewer, is_org_member); roles live only in user_roles to prevent self-promotion.
 - Storage buckets are private with no anonymous read policy; public pages must show images through short-lived signed links created on the server, and documents live under a folder named after the owner's user id.
+
+- Protected account pages live under the client-only _authenticated layout; every private server function validates the bearer independently to prevent UI-only authorization.
+- The root AuthProvider owns the sole auth event listener, including recovery state; sign-out cancels queries and clears the account cache before removing the session.
+- Account deletion requires the caller’s current password, removes private documents in bounded batches, and deletes only the validated caller; foreign-key cascades remove personal workspace data.

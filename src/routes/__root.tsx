@@ -10,6 +10,7 @@ import {
 } from "@tanstack/react-router";
 import { useEffect, type ReactNode } from "react";
 
+import { AuthProvider } from "@/hooks/use-auth";
 import { SiteLayout } from "@/components/public/site-layout";
 import appCss from "../styles.css?url";
 import { reportError } from "../lib/-error-reporting";
@@ -136,9 +137,11 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <SiteLayout>
-        <Outlet />
-      </SiteLayout>
+      <AuthProvider>
+        <SiteLayout>
+          <Outlet />
+        </SiteLayout>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }
