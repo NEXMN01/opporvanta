@@ -115,3 +115,12 @@ The owner explicitly changed the target backend from Supabase to Firebase. The S
 - The repository now declares npm as its package manager workflow, requires Node.js 20.19.0+, and provides npm run check for lint, tests and production build. package-lock.json is not yet present; run npm install once and commit the generated lockfile before relying on npm ci.
 - Firestore rules have not been deployed or emulator-tested. They are a draft security baseline and must be tested before production use.
 - Existing Supabase auth, account functions, database and storage remain in place; no existing backend data or services were deleted.
+
+
+## Firebase Phase 2 — source schema inventory (2026-12-13)
+
+- Inspected the repository's generated Supabase database types and identified 32 source tables plus four enums.
+- Added a 32-table source-to-Firestore migration inventory to `docs/FIREBASE_ARCHITECTURE.md`, including role handling, relationships, sensitive collections and storage caveats.
+- Added explicit data migration invariants: preserve source IDs, map user identities rather than assuming UID equality, compare row counts, preserve statuses/timestamps, and retain Supabase until verified cutover.
+- This is a schema-planning milestone only. It does not migrate data, replace Supabase Auth, deploy Firestore rules or validate Firebase security.
+- Remaining blockers: npm lockfile generation and `npm run check`; Firestore Emulator Suite coverage; final collection/query design; Firebase Auth migration; secure account deletion and storage strategy.
