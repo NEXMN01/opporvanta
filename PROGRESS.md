@@ -90,14 +90,14 @@ The owner explicitly changed the target backend from Supabase to Firebase. The S
 
 ### Firebase migration work in this branch
 - Firebase security rules and CLI configuration are being added as a deny-by-default foundation.
-- The Firebase client SDK dependency and Bun lockfile are not yet updated.
+- The Firebase client SDK is listed in package.json. The project has switched to npm; package-lock.json still needs to be generated and committed.
 - Firebase Auth and Firestore are not yet connected to the app.
 - No Firebase rules have been deployed to the live project.
 - Build, lint, unit, emulator and browser tests have not been run for this migration.
 
 ### Safe next steps
 1. Complete Firestore schema and security rules, then test with the Firebase Emulator Suite.
-2. Add Firebase SDK dependency and regenerate the Bun lockfile using Bun.
+2. Generate and commit package-lock.json with npm install; use npm ci for reproducible clean installs after the lockfile exists.
 3. Implement Firebase client initialization and typed Firestore repositories.
 4. Migrate Auth and account functions in a dedicated step, including secure account deletion.
 5. Verify permissions and data isolation before switching the production app.
@@ -111,6 +111,7 @@ The owner explicitly changed the target backend from Supabase to Firebase. The S
 - Added src/integrations/firebase/client.ts with browser-only Auth/Firestore initialization and optional Analytics support.
 - Added initial Firestore document types and centralized collection names.
 - Added the Firebase Web SDK to package.json.
-- The existing Bun lockfile has not yet been regenerated because Bun/package installation is unavailable in this execution environment. Run bun install in the Lovable/local project before treating the dependency setup as build-ready.
+- Switched project scripts/documentation to npm, added a combined npm run check command, and hardened optional Analytics initialization so analytics support failures do not block app startup.
+- The repository now declares npm as its package manager workflow, requires Node.js 20.19.0+, and provides npm run check for lint, tests and production build. package-lock.json is not yet present; run npm install once and commit the generated lockfile before relying on npm ci.
 - Firestore rules have not been deployed or emulator-tested. They are a draft security baseline and must be tested before production use.
 - Existing Supabase auth, account functions, database and storage remain in place; no existing backend data or services were deleted.
