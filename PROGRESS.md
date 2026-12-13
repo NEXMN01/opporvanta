@@ -124,3 +124,5 @@ The owner explicitly changed the target backend from Supabase to Firebase. The S
 - Added explicit data migration invariants: preserve source IDs, map user identities rather than assuming UID equality, compare row counts, preserve statuses/timestamps, and retain Supabase until verified cutover.
 - This is a schema-planning milestone only. It does not migrate data, replace Supabase Auth, deploy Firestore rules or validate Firebase security.
 - Remaining blockers: npm lockfile generation and `npm run check`; Firestore Emulator Suite coverage; final collection/query design; Firebase Auth migration; secure account deletion and storage strategy.
+
+- Expanded `src/integrations/firebase/collections.ts` to include the full proposed 32-table collection inventory (with the two saved-item source tables normalized into `savedItems`); documented that collection constants do not grant access and trusted collections remain server-only.
