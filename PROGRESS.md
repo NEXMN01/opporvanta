@@ -72,3 +72,33 @@ Not run (need real accounts and data, Phase 3):
 - User A reading user B's existing rows, and opening another user's existing private file. With no rows these could only return empty, which proves nothing.
 
 Supabase security linter: 0 errors, 7 warnings — rls_auto_enable() callable by visitors and signed-in users; has_role, is_admin, is_staff, is_reviewer, is_org_member callable by signed-in users (expected: they only return yes/no about roles). Plus 19 performance notes about overlapping read rules. Separately still open: leaked password protection is off (Supabase Authentication setting).
+
+
+## Owner-approved backend change — 2026-12-13
+
+The owner explicitly changed the target backend from Supabase to Firebase. The Supabase Phase 2 work recorded above is historical implementation, not the approved target architecture going forward.
+
+### Current migration status
+- Target Firebase project: opporvanta.
+- Target services: Cloud Firestore, Firebase Authentication and Firebase Analytics.
+- Cloud Storage remains deferred until current plan/pricing requirements are confirmed.
+- The existing Supabase project, schema, users and storage must remain untouched until migration is validated.
+- Last recorded database test run (2026-12-09) reported no user accounts and no content rows. This has not been rechecked on 2026-12-13.
+- Supabase is still used by the current app: auth provider, sign-in, registration, authenticated route guard, account server functions, profile/role reads, account deletion and private-document cleanup.
+- Account deletion currently relies on Supabase Admin SDK and Supabase Storage; it must not be left partially migrated.
+- Do not remove Supabase packages or files until all references are replaced and the new Firebase implementation is tested.
+
+### Firebase migration work in this branch
+- Firebase security rules and CLI configuration are being added as a deny-by-default foundation.
+- The Firebase client SDK dependency and Bun lockfile are not yet updated.
+- Firebase Auth and Firestore are not yet connected to the app.
+- No Firebase rules have been deployed to the live project.
+- Build, lint, unit, emulator and browser tests have not been run for this migration.
+
+### Safe next steps
+1. Complete Firestore schema and security rules, then test with the Firebase Emulator Suite.
+2. Add Firebase SDK dependency and regenerate the Bun lockfile using Bun.
+3. Implement Firebase client initialization and typed Firestore repositories.
+4. Migrate Auth and account functions in a dedicated step, including secure account deletion.
+5. Verify permissions and data isolation before switching the production app.
+6. Retire Supabase only after the Firebase replacement is complete and the owner approves final cutover.
