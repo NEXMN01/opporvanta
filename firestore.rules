@@ -107,6 +107,8 @@ service cloud.firestore {
 
     match /organizationSubmissions/{submissionId} {
       allow create: if signedIn()
+        && hasRole('organization_account')
+        && request.auth.token.organizationId == request.resource.data.organizationId
         && request.resource.data.submittedBy == request.auth.uid;
       allow read: if isAdmin()
         || (signedIn() && resource.data.submittedBy == request.auth.uid);
@@ -123,7 +125,8 @@ service cloud.firestore {
 
     // Newsletter subscriptions and audit logs are written by trusted server code.
     match /newsletterSubscribers/{subscriberId} {
-      allow read, write: if isAdmin();
+      allow read: if isAdmin();
+      allow write: if false;
     }
 
     match /auditLogs/{auditLogId} {
