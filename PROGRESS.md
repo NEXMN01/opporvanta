@@ -102,3 +102,15 @@ The owner explicitly changed the target backend from Supabase to Firebase. The S
 4. Migrate Auth and account functions in a dedicated step, including secure account deletion.
 5. Verify permissions and data isolation before switching the production app.
 6. Retire Supabase only after the Firebase replacement is complete and the owner approves final cutover.
+
+### Firebase foundation committed to the working branch
+- Added docs/FIREBASE_ARCHITECTURE.md with collection plan, authorization model and safe migration boundaries.
+- Added firestore.rules with explicit public-read rules, user-owned private data rules, custom-claim role checks and a default-deny fallback.
+- Added firebase.json to point Firebase CLI at the Firestore rules file.
+- Added .env.example with the user's Firebase project ID and placeholders for web configuration values.
+- Added src/integrations/firebase/client.ts with browser-only Auth/Firestore initialization and optional Analytics support.
+- Added initial Firestore document types and centralized collection names.
+- Added the Firebase Web SDK to package.json.
+- The existing Bun lockfile has not yet been regenerated because Bun/package installation is unavailable in this execution environment. Run bun install in the Lovable/local project before treating the dependency setup as build-ready.
+- Firestore rules have not been deployed or emulator-tested. They are a draft security baseline and must be tested before production use.
+- Existing Supabase auth, account functions, database and storage remain in place; no existing backend data or services were deleted.
