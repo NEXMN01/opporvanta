@@ -1,0 +1,144 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    // Claims are assigned only by a trusted Firebase Admin SDK environment.
+    function hasRole(roleName) {
+      return signedIn()
+        && request.auth.token.keys().hasAny(['role'])
+        && request.auth.token.role == roleName;
+    }
+
+    function isAdmin() {
+      return hasRole('super_admin') || hasRole('administrator');
+    }
+
+    function canManageContent() {
+      return isAdmin() || hasRole('editor') || hasRole('opportunity_reviewer');
+    }
+
+    function isPubliclyPublished() {
+      return resource.data.publicationStatus == 'published'
+        && resource.data.visibility == 'public';
+    }
+
+    match /users/{userId} {
+      allow create: if signedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.keys().hasAny(['role', 'roles', 'permissions', 'isAdmin']);
+      allow read: if signedIn() && (request.auth.uid == userId || isAdmin());
+      allow update: if signedIn()
+        && request.auth.uid == userId
+        && !request.resource.data.diff(resource.data).affectedKeys()
+          .hasAny(['role', 'roles', 'permissions', 'isAdmin', 'createdAt']);
+      allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /opportunities/{opportunityId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /resources/{resourceId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /learningPlatforms/{platformId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /courses/{courseId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /educationalVideos/{videoId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /roadmaps/{roadmapId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /careerGuides/{guideId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /careerTemplates/{templateId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /organizations/{organizationId} {
+      allow read: if resource.data.verificationStatus == 'verified'
+        && resource.data.publicationStatus == 'published';
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /savedItems/{savedItemId} {
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow read, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /applications/{applicationId} {
+      allow create: if signedIn() && request.resource.data.userId == request.auth.uid;
+      allow read, delete: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.userId == request.auth.uid;
+    }
+
+    match /opportunityReports/{reportId} {
+      allow create: if signedIn()
+        && request.resource.data.reporterId == request.auth.uid;
+      allow read, update, delete: if isAdmin();
+    }
+
+    match /organizationSubmissions/{submissionId} {
+      allow create: if signedIn()
+        && request.resource.data.submittedBy == request.auth.uid;
+      allow read: if isAdmin()
+        || (signedIn() && resource.data.submittedBy == request.auth.uid);
+      allow update, delete: if isAdmin();
+    }
+
+    match /notifications/{notificationId} {
+      allow read: if signedIn() && resource.data.userId == request.auth.uid;
+      allow update: if signedIn()
+        && resource.data.userId == request.auth.uid
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt']);
+      allow create, delete: if false;
+    }
+
+    // Newsletter subscriptions and audit logs are written by trusted server code.
+    match /newsletterSubscribers/{subscriberId} {
+      allow read, write: if isAdmin();
+    }
+
+    match /auditLogs/{auditLogId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /siteSettings/{settingId} {
+      allow read: if settingId in ['publicContact', 'publicSocialLinks', 'siteAnnouncement'];
+      allow write: if isAdmin();
+    }
+
+    // Deny every collection not explicitly listed above.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
