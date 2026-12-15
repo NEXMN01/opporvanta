@@ -1,12 +1,20 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
 import { useState, type FormEvent } from "react";
+import { confirmPasswordReset } from "firebase/auth";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthCard, FieldError, FormNotice } from "@/components/auth/auth-card";
-import { firebase } from "@/integrations/firebase/client";
-import { useAuth } from "@/hooks/use-auth";
+import { requireFirebase, firebaseErrorMessage } from "@/lib/firebase-account";
 import { authPageHead, validatePassword } from "@/lib/auth-rules";
+
+function resetCodeFromUrl(): string | null {
+  const hash = new URLSearchParams(window.location.hash.slice(1));
+  const query = new URLSearchParams(window.location.search);
+  const mode = hash.get("mode") ?? query.get("mode");
+  if (mode && mode !== "resetPassword") return null;
+  return hash.get("oobCode") ?? query.get("oobCode");
+}
 
 export const Route = createFileRoute("/reset-password")({
   head: () =>
@@ -16,9 +24,7 @@ export const Route = createFileRoute("/reset-password")({
 
 function ResetPage() {
   const navigate = useNavigate();
-  const { recovery, session, loading } = useAuth();
-  const ready = recovery && !!session;
-  const checked = !loading;
+  const [code] = useState(() => resetCodeFromUrl());
   const [password, setPassword] = useState("");
   const [confirm, setConfirm] = useState("");
   const [fieldError, setFieldError] = useState<string | null>(null);
@@ -28,35 +34,37 @@ function ResetPage() {
   async function onSubmit(e: FormEvent) {
     e.preventDefault();
     setError(null);
-    if (!ready) return setError("Request a new password reset link.");
+    if (!code) return setError("Request a new password reset link.");
     const ve =
       validatePassword(password) ?? (password !== confirm ? "The passwords don't match." : null);
     setFieldError(ve);
     if (ve) return;
     setBusy(true);
-    const { error: err } = await firebase.auth.updateUser({ password });
-    setBusy(false);
-    if (err)
-      return setError(
-        /same/i.test(err.message)
-          ? "Choose a password different from your old one."
-          : "We couldn't update your password. Request a new reset link and try again.",
+    try {
+      await confirmPasswordReset(requireFirebase().auth, code, password);
+      void navigate({ to: "/sign-in", replace: true });
+    } catch (err) {
+      setError(
+        firebaseErrorMessage(
+          err,
+          "We couldn't update your password. Request a new reset link and try again.",
+        ),
       );
-    void navigate({ to: "/dashboard", replace: true });
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (
     <AuthCard eyebrow="ACCOUNT HELP" title="Choose a new password">
       {error && <FormNotice tone="error">{error}</FormNotice>}
-      {!ready ? (
-        checked && (
-          <>
-            <FormNotice tone="error">This reset link is invalid or has expired.</FormNotice>
-            <Button asChild className="w-full">
-              <Link to="/forgot-password">Request a new link</Link>
-            </Button>
-          </>
-        )
+      {!code ? (
+        <>
+          <FormNotice tone="error">This reset link is invalid or has expired.</FormNotice>
+          <Button asChild className="w-full">
+            <Link to="/forgot-password">Request a new link</Link>
+          </Button>
+        </>
       ) : (
         <form onSubmit={onSubmit} noValidate className="space-y-4">
           <div>

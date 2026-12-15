@@ -25,6 +25,14 @@ service cloud.firestore {
         && resource.data.visibility == 'public';
     }
 
+    function isOwner() {
+      return signedIn() && resource.data.userId == request.auth.uid;
+    }
+
+    function isNewOwner() {
+      return signedIn() && request.resource.data.userId == request.auth.uid;
+    }
+
     match /users/{userId} {
       allow create: if signedIn()
         && request.auth.uid == userId
@@ -35,6 +43,15 @@ service cloud.firestore {
         && !request.resource.data.diff(resource.data).affectedKeys()
           .hasAny(['role', 'roles', 'permissions', 'isAdmin', 'createdAt']);
       allow delete: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /userPreferences/{userId} {
+      allow read, write: if signedIn() && request.auth.uid == userId;
+    }
+
+    match /applicationNotes/{noteId} {
+      allow create: if isNewOwner();
+      allow read, update, delete: if isOwner() && request.resource.data.userId == request.auth.uid;
     }
 
     match /opportunities/{opportunityId} {
@@ -116,11 +133,11 @@ service cloud.firestore {
     }
 
     match /notifications/{notificationId} {
-      allow read: if signedIn() && resource.data.userId == request.auth.uid;
-      allow update: if signedIn()
-        && resource.data.userId == request.auth.uid
+      allow read: if isOwner();
+      allow update: if isOwner()
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['read', 'readAt']);
-      allow create, delete: if false;
+      allow create: if false;
+      allow delete: if isOwner();
     }
 
     // Newsletter subscriptions and audit logs are written by trusted server code.

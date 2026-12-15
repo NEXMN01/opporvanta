@@ -1,43 +1,14 @@
-<!-- :BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [](https://.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on 's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to  and show up in
-> the editor, so keep the branch in a working state.
+# Project architecture
 
-## What  manages
-
-Rules outside this block are the project's own. Change the pieces below in
-, not by hand. With the [ MCP](https://mcp..dev)
-connected, `send_message` asks  to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `firebase/migrations/` or `drizzle/`.
-  Ask  to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on 's gateway, and keep
-  `_API_KEY` out of browser code.
-- **Connectors.**  provides native connectors. `list_connectors` shows
-  which are enabled; `add_connector` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `_API_KEY`. When  does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.**  manages them. Do not put secret values in the repo.
-<!-- :END -->
-
-## Project architecture
 - Keep public page definitions in a shared browser-safe module and distinct TanStack route files per page; this gives each page its own metadata without duplicate layouts.
 - Mount the public shell once around the root Outlet; modules can evolve independently in later phases.
-- Phase 1 contains no records, persistence, simulated submissions or authentication; availability notices prevent unfinished services from being mistaken for working ones.
-- Use TanStack server functions rather than Edge Functions for future app-internal backend logic, matching the supported runtime.
-- Backend is the owner's external firebase project, never  Cloud; the owner chose free-tier firebase.
-- Role checks in policies go through security-definer helpers (has_role, is_staff, is_admin, is_reviewer, is_org_member); roles live only in user_roles to prevent self-promotion.
-- Storage buckets are private with no anonymous read policy; public pages must show images through short-lived signed links created on the server, and documents live under a folder named after the owner's user id.
-
-- Protected account pages live under the client-only _authenticated layout; every private server function validates the bearer independently to prevent UI-only authorization.
-- The root AuthProvider owns the sole auth event listener, including recovery state; sign-out cancels queries and clears the account cache before removing the session.
-- Account deletion requires the caller’s current password, removes private documents in bounded batches, and deletes only the validated caller; foreign-key cascades remove personal workspace data.
+- Availability notices prevent unfinished services from being mistaken for working ones.
+- Use TanStack server functions for future app-internal backend logic, matching the supported runtime.
+- Backend is Firebase Authentication and Cloud Firestore. Analytics is optional and must never prevent app startup.
+- Cloud Storage remains deferred until plan and pricing requirements are confirmed.
+- Firestore rules are the client-side authorization boundary: public content requires published/public fields, private records require owner identity, and unmatched collections default to deny.
+- Role checks and privileged writes must come from trusted server-side code using Firebase Admin SDK custom claims. UI checks are not security controls.
+- Protected account pages live under the client-only `_authenticated` layout; every private server function must independently validate the bearer token.
+- The root AuthProvider owns the sole Firebase Auth listener; sign-out clears the account cache before removing the session.
+- Account deletion requires recent password verification and removes only the validated caller's personal Firestore data.
+- Never put Firebase Admin credentials or service-account private keys in the repository or in a `VITE_*` variable.

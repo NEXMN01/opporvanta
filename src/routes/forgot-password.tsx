@@ -4,7 +4,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthCard, FieldError, FormNotice } from "@/components/auth/auth-card";
-import { firebase } from "@/integrations/firebase/client";
+import { firebaseErrorMessage, requestPasswordReset } from "@/lib/firebase-account";
 import { authPageHead, validateEmail } from "@/lib/auth-rules";
 
 export const Route = createFileRoute("/forgot-password")({
@@ -30,14 +30,19 @@ function ForgotPage() {
     setError(null);
     if (ve) return;
     setBusy(true);
-    const { error: err } = await firebase.auth.resetPasswordForEmail(email.trim(), {
-      redirectTo: `${window.location.origin}/reset-password`,
-    });
-    setBusy(false);
-    if (err && /rate limit/i.test(err.message))
-      return setError("Too many requests. Please wait a few minutes and try again.");
-    if (err) return setError("We couldn’t send a reset link right now. Please try again later.");
-    setSent(true);
+    try {
+      await requestPasswordReset(email);
+      setSent(true);
+    } catch (err) {
+      setError(
+        firebaseErrorMessage(
+          err,
+          "We couldn't send a reset link right now. Please try again later.",
+        ),
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (

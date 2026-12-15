@@ -1,26 +1,30 @@
-# Opporvanta
+# OPPORVANTA
 
-Implement exactly the screenshot and nothing else
+A public platform for discovering opportunities, trusted resources and pathways to education and career growth.
 
-This project was built with [](https://.dev).
+## Current architecture
 
-**Live app**: https://opporvanta..app
-
-## Build with 
-
-Continue developing this project in the [ editor](https://.dev/projects/ab9d6bf6-6792-45aa-a2db-07fdae2ee070).
-
-- **Ship faster**: describe what you want to build and  handles the code.
-- **Stay in sync**: every change made in  is committed straight to this repository.
-- **Full ownership**: this code is yours. Push to `main` on GitHub and your changes sync back into , ready for your next prompt.
+- TanStack Start and TanStack Router with React and TypeScript
+- Firebase Authentication and Cloud Firestore for account features
+- Tailwind CSS with Radix-based interface components
+- Cloud Storage remains deferred until plan and pricing requirements are confirmed
 
 ## Development
 
-Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
+Node.js 20.19.0 or newer is required.
 
 ```sh
-git clone <this-repository-url>
-cd <repository-name>
-npm i
+npm install
+cp .env.example .env.local
 npm run dev
 ```
+
+Fill in the Firebase web configuration in `.env.local`. The web configuration is public client configuration; never place Firebase Admin credentials or service-account private keys in a `VITE_*` variable.
+
+## Commands
+
+- `npm run dev` - start the development server
+- `npm run build` - create a production build
+- `npm run lint` - run ESLint
+- `npm test` - run unit tests
+- `npm run check` - run lint, tests and build

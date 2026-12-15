@@ -33,7 +33,8 @@ export function safeRedirect(value: unknown): string | undefined {
   return typeof value === "string" &&
     value.startsWith("/") &&
     !value.startsWith("//") &&
-    !/[\\\x00-\x20]/.test(value)
+    !/[\\]/.test(value) &&
+    ![...value].some((char) => char.charCodeAt(0) <= 0x20)
     ? value
     : undefined;
 }

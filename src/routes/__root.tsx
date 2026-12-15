@@ -8,12 +8,12 @@ import {
   Scripts,
   type ErrorComponentProps,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import type { ReactNode } from "react";
 
 import { AuthProvider } from "@/hooks/use-auth";
 import { SiteLayout } from "@/components/public/site-layout";
 import appCss from "../styles.css?url";
-import { reportError } from "../lib/-error-reporting";
+import { useRouteErrorReporting } from "../lib/route-error-reporting";
 
 function NotFoundComponent() {
   return (
@@ -40,9 +40,7 @@ function NotFoundComponent() {
 function ErrorComponent({ error, reset }: ErrorComponentProps) {
   console.error(error);
   const router = useRouter();
-  useEffect(() => {
-    reportError(error, { boundary: "tanstack_root_error_component" });
-  }, [error]);
+  useRouteErrorReporting(error);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-background px-4">

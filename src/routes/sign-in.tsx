@@ -4,8 +4,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { AuthCard, FieldError, FormNotice } from "@/components/auth/auth-card";
-import { firebase } from "@/integrations/firebase/client";
 import { useAuth } from "@/hooks/use-auth";
+import { firebaseErrorMessage, resendVerification, signIn } from "@/lib/firebase-account";
 import { safeRedirect, validateEmail } from "@/lib/auth-rules";
 import { pageHead } from "@/lib/public-pages";
 
@@ -45,34 +45,37 @@ function SignInPage() {
       return;
     }
     setBusy(true);
-    const { error: err } = await firebase.auth.signInWithPassword({
-      email: email.trim(),
-      password,
-    });
-    setBusy(false);
-    if (err) {
-      if (/not confirmed/i.test(err.message)) {
+    try {
+      await signIn(email, password);
+    } catch (err) {
+      const message = firebaseErrorMessage(err, "The email or password is incorrect.");
+      if (/confirm your email/i.test(message)) {
         setUnconfirmed(true);
-        setError(
-          "Please confirm your email address first. Check your inbox for the verification link.",
-        );
+        setError(message);
       } else {
-        setError("The email or password is incorrect.");
+        setUnconfirmed(false);
+        setError(message);
       }
+    } finally {
+      setBusy(false);
     }
   }
 
   async function resend() {
     setBusy(true);
-    const { error: err } = await firebase.auth.resend({
-      type: "signup",
-      email: email.trim(),
-      options: { emailRedirectTo: `${window.location.origin}/sign-in` },
-    });
-    setBusy(false);
-    if (err)
-      setError("We couldn't resend the email right now. Please wait a few minutes and try again.");
-    else setNotice("A new verification email has been sent.");
+    try {
+      await resendVerification(email, password);
+      setNotice("A new verification email has been sent.");
+    } catch (err) {
+      setError(
+        firebaseErrorMessage(
+          err,
+          "We couldn't resend the email right now. Please wait a few minutes and try again.",
+        ),
+      );
+    } finally {
+      setBusy(false);
+    }
   }
 
   return (

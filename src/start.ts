@@ -1,7 +1,6 @@
 import { createStart, createCsrfMiddleware, createMiddleware } from "@tanstack/react-start";
 
 import { renderErrorPage } from "./lib/error-page";
-import { attachfirebaseAuth } from "./integrations/firebase/auth-attacher";
 
 const errorMiddleware = createMiddleware().server(async ({ next }) => {
   try {
@@ -25,13 +24,7 @@ const csrfMiddleware = createCsrfMiddleware({
   filter: (ctx) => ctx.handlerType === "serverFn",
 });
 
-// requestMiddleware runs on every request; functionMiddleware only on server functions, where
-// client sendContext is unvalidated input. Append to these arrays, never replace them.
-// Enabling  Cloud adds functionMiddleware: [attachfirebaseAuth], the bearer token that
-// requirefirebaseAuth server functions need. Add it by hand only if  Cloud or a
-// user-managed firebase project is connected, no middleware here sets Authorization, and the
-// project did not intentionally replace it.
 export const startInstance = createStart(() => ({
   requestMiddleware: [errorMiddleware, csrfMiddleware],
-  functionMiddleware: [attachfirebaseAuth],
+  functionMiddleware: [],
 }));

@@ -1,16 +1,18 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
-import type { Session } from "@firebase/firebase-js";
+import { onAuthStateChanged, type User } from "firebase/auth";
 import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "@tanstack/react-router";
-import { firebase } from "@/integrations/firebase/client";
+import { auth } from "@/integrations/firebase/client";
+import { getFirebaseRoles } from "@/lib/firebase-account";
 
 interface AuthState {
-  session: Session | null;
+  session: { user: User } | null;
   loading: boolean;
   roles: string[];
   recovery: boolean;
   hasRole: (role: string) => boolean;
 }
+
 const AuthContext = createContext<AuthState>({
   session: null,
   loading: true,
@@ -22,56 +24,46 @@ const AuthContext = createContext<AuthState>({
 export function AuthProvider({ children }: { children: ReactNode }) {
   const router = useRouter();
   const queryClient = useQueryClient();
-  const [session, setSession] = useState<Session | null>(null);
+  const [session, setSession] = useState<AuthState["session"]>(null);
   const [loading, setLoading] = useState(true);
-  const [recovery, setRecovery] = useState(false);
   const [roles, setRoles] = useState<string[]>([]);
 
   useEffect(() => {
-    const recoveryHash =
-      new URLSearchParams(window.location.hash.slice(1)).get("type") === "recovery";
-    const { data } = firebase.auth.onAuthStateChange((event, s) => {
-      setSession(s);
-      if (event === "PASSWORD_RECOVERY" || (event === "INITIAL_SESSION" && recoveryHash && s))
-        setRecovery(true);
-      if (event === "SIGNED_OUT") setRecovery(false);
+    if (!auth) {
       setLoading(false);
-      if (event !== "SIGNED_IN" && event !== "SIGNED_OUT" && event !== "USER_UPDATED") return;
+      return;
+    }
+    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
+      const next = currentUser ? { user: currentUser } : null;
+      setSession(next);
+      setLoading(false);
       void router.invalidate();
-      if (event !== "SIGNED_OUT") void queryClient.invalidateQueries();
+      if (currentUser) void queryClient.invalidateQueries();
+      else queryClient.clear();
     });
-    void firebase.auth.getSession().then(({ data: d }) => {
-      setSession(d.session);
-      if (recoveryHash && d.session) setRecovery(true);
-      setLoading(false);
-    });
-    return () => data.subscription.unsubscribe();
+    return unsubscribe;
   }, [router, queryClient]);
 
-  const userId = session?.user.id;
+  const userId = session?.user.uid;
   useEffect(() => {
     let active = true;
     setRoles([]);
-    if (!userId) return;
-    void firebase
-      .from("user_roles")
-      .select("role")
-      .eq("user_id", userId)
-      .limit(6)
-      .then(({ data }) => {
-        if (active) setRoles((data ?? []).map((r) => r.role));
-      });
+    if (!userId || !session) return;
+    void getFirebaseRoles(session.user).then((next) => {
+      if (active) setRoles(next);
+    });
     return () => {
       active = false;
     };
-  }, [userId]);
+  }, [session, userId]);
 
   return (
     <AuthContext.Provider
-      value={{ session, loading, roles, recovery, hasRole: (r) => roles.includes(r) }}
+      value={{ session, loading, roles, recovery: false, hasRole: (r) => roles.includes(r) }}
     >
       {children}
     </AuthContext.Provider>
   );
 }
+
 export const useAuth = () => useContext(AuthContext);

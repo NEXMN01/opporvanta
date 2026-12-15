@@ -5,7 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { AuthCard, FieldError, FormNotice } from "@/components/auth/auth-card";
-import { firebase } from "@/integrations/firebase/client";
+import { firebaseErrorMessage, register } from "@/lib/firebase-account";
 import { validateEmail, validateName, validatePassword } from "@/lib/auth-rules";
 import { pageHead } from "@/lib/public-pages";
 
@@ -36,33 +36,19 @@ function RegisterPage() {
     setErrors(next);
     if (Object.values(next).some(Boolean)) return;
     setBusy(true);
-    const { data, error: err } = await firebase.auth.signUp({
-      email: email.trim(),
-      password,
-      options: {
-        data: { full_name: name.trim() },
-        emailRedirectTo: `${window.location.origin}/sign-in`,
-      },
-    });
-    setBusy(false);
-    if (err) {
+    try {
+      await register({ name, email, password });
+      setSentTo(email.trim());
+    } catch (err) {
       setError(
-        /rate limit/i.test(err.message)
-          ? "Too many attempts. Please wait a few minutes and try again."
-          : /pwned|leaked|weak/i.test(err.message)
-            ? "This password is too easy to guess. Choose a different one."
-            : "We couldn't create your account. Please check your details and try again.",
+        firebaseErrorMessage(
+          err,
+          "We couldn't create your account. Please check your details and try again.",
+        ),
       );
-      return;
+    } finally {
+      setBusy(false);
     }
-    if (data.session) {
-      setError(
-        "Email verification is not required by the current sign-in settings. Contact the site owner before continuing.",
-      );
-      return;
-    }
-    // Same message whether or not the email already has an account, so accounts can't be discovered.
-    setSentTo(email.trim());
   }
 
   if (sentTo) {
@@ -91,8 +77,10 @@ function RegisterPage() {
           <Label htmlFor="name">Full name</Label>
           <Input
             id="name"
+            type="text"
             autoComplete="name"
             value={name}
+            maxLength={120}
             onChange={(e) => setName(e.target.value)}
             aria-invalid={!!errors["name"]}
             aria-describedby="name-error"
