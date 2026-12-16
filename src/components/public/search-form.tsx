@@ -1,8 +1,14 @@
-import { useState } from "react";
+﻿import { useState } from "react";
 import { useNavigate } from "@tanstack/react-router";
 import { Search, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-export function SearchForm({ initialQuery = "" }: { initialQuery?: string }) {
+export function SearchForm({
+  initialQuery = "",
+  onSearch,
+}: {
+  initialQuery?: string;
+  onSearch?: (q: string) => void;
+}) {
   const [query, setQuery] = useState(initialQuery);
   const navigate = useNavigate();
   return (
@@ -11,7 +17,9 @@ export function SearchForm({ initialQuery = "" }: { initialQuery?: string }) {
       role="search"
       onSubmit={(e) => {
         e.preventDefault();
-        void navigate({ to: "/opportunities", search: { q: query.trim() } });
+        const q = query.trim();
+        if (onSearch) onSearch(q);
+        else void navigate({ to: "/opportunities", search: { q: q || undefined } });
       }}
     >
       <Search size={20} aria-hidden="true" />

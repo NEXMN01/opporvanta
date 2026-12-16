@@ -1,4 +1,4 @@
-rules_version = '2';
+﻿rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() {
@@ -59,9 +59,24 @@ service cloud.firestore {
       allow create, update, delete: if canManageContent();
     }
 
+    match /opportunityCategories/{categoryId} {
+      allow read: if resource.data.publicationStatus == 'published' || canManageContent();
+      allow create, update, delete: if isAdmin() || hasRole('editor');
+    }
+
+    match /opportunityVerifications/{verificationId} {
+      allow read: if isAdmin() || hasRole('opportunity_reviewer');
+      allow write: if false; // server-only
+    }
+
     match /resources/{resourceId} {
       allow read: if isPubliclyPublished() || isAdmin();
       allow create, update, delete: if canManageContent();
+    }
+
+    match /resourceCategories/{categoryId} {
+      allow read: if resource.data.publicationStatus == 'published' || canManageContent();
+      allow create, update, delete: if isAdmin() || hasRole('editor');
     }
 
     match /learningPlatforms/{platformId} {
@@ -84,12 +99,27 @@ service cloud.firestore {
       allow create, update, delete: if canManageContent();
     }
 
+    match /roadmapStages/{stageId} {
+      allow read: if resource.data.publicationStatus == 'published' || canManageContent();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /roadmapResources/{resourceId} {
+      allow read: if resource.data.publicationStatus == 'published' || canManageContent();
+      allow create, update, delete: if canManageContent();
+    }
+
     match /careerGuides/{guideId} {
       allow read: if isPubliclyPublished() || isAdmin();
       allow create, update, delete: if canManageContent();
     }
 
     match /careerTemplates/{templateId} {
+      allow read: if isPubliclyPublished() || isAdmin();
+      allow create, update, delete: if canManageContent();
+    }
+
+    match /careerArticles/{articleId} {
       allow read: if isPubliclyPublished() || isAdmin();
       allow create, update, delete: if canManageContent();
     }

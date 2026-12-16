@@ -1,4 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
+﻿import { createFileRoute, Link } from "@tanstack/react-router";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -19,9 +19,12 @@ import {
   ChartNoAxesCombined,
   Mail,
 } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { SearchForm } from "@/components/public/search-form";
 import { EmptyOpportunities } from "@/components/public/empty-opportunities";
+import { OpportunityCard } from "@/components/public/opportunity-card";
+import { fetchPublishedOpportunities } from "@/lib/public-data";
 import { categories } from "@/lib/public-pages";
 import students from "@/assets/students.jpg.asset.json";
 export const Route = createFileRoute("/")({
@@ -58,6 +61,10 @@ const icons = [
   Rocket,
 ];
 function Home() {
+  const q = useQuery({ queryKey: ["public-opportunities"], queryFn: fetchPublishedOpportunities });
+  const items = q.data ?? [];
+  const latest = items.slice(0, 6);
+  const featured = items.filter((i) => i.featured).slice(0, 3);
   return (
     <>
       <section className="home-hero">
@@ -155,12 +162,32 @@ function Home() {
             <Link to="/fellowships">Fellowships</Link>
             <Link to="/grants">Grants</Link>
           </div>
-          <EmptyOpportunities />
+          {q.isLoading ? (
+            <p className="text-sm text-muted-foreground">Loading opportunities…</p>
+          ) : latest.length === 0 ? (
+            <EmptyOpportunities />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {latest.map((item) => (
+                <OpportunityCard key={item.id} item={item} />
+              ))}
+            </div>
+          )}
           <div className="featured-heading">
             <h3>Featured opportunities</h3>
             <span>Selected with care. Sponsored listings will be labelled.</span>
           </div>
-          <EmptyOpportunities featured />
+          {q.isLoading ? (
+            <p className="text-sm text-muted-foreground">Loading…</p>
+          ) : featured.length === 0 ? (
+            <EmptyOpportunities featured />
+          ) : (
+            <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+              {featured.map((item) => (
+                <OpportunityCard key={item.id} item={item} />
+              ))}
+            </div>
+          )}
         </div>
       </section>
       <section className="site-container growth-section">

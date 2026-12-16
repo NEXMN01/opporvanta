@@ -28,3 +28,25 @@ Fill in the Firebase web configuration in `.env.local`. The web configuration is
 - `npm run lint` - run ESLint
 - `npm test` - run unit tests
 - `npm run check` - run lint, tests and build
+
+## Deploy to Netlify
+
+This project uses TanStack Start with Nitro's Netlify preset. `netlify.toml` configures the build command as `npm run build`, the publish directory as `dist`, Node.js 20.19.0, and `NITRO_PRESET=netlify`. Nitro generates the server function and its route configuration during the build.
+
+Connect the GitHub repository to Netlify, or deploy locally after running `npx netlify login`:
+
+```sh
+npx netlify deploy --build --prod
+```
+
+Set these build environment variables in Netlify using the same Firebase web app configuration used locally:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_MESSAGING_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+- `VITE_FIREBASE_MEASUREMENT_ID`
+
+Add the deployed Netlify domain to Firebase Authentication authorized domains. Firestore rules are deployed separately with the Firebase CLI; Netlify only hosts the application and its server function. Do not add a `/* /index.html` SPA redirect because Nitro generates the SSR function route.

@@ -27,7 +27,7 @@ export default defineConfig(({ command, mode }) => {
     }),
     react(),
   ];
-  if (command === "build") plugins.push(nitro({ defaultPreset: "cloudflare-module" }));
+  if (command === "build") plugins.push(nitro({ defaultPreset: "netlify" }));
 
   return mergeConfig(
     {

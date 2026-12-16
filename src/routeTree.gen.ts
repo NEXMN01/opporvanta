@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AboutRouteImport } from './routes/about'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as CareerRouteImport } from './routes/career'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as DisclaimerRouteImport } from './routes/disclaimer'
@@ -19,10 +20,10 @@ import { Route as FellowshipsRouteImport } from './routes/fellowships'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as GrantsRouteImport } from './routes/grants'
 import { Route as HelpRouteImport } from './routes/help'
+import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LearningRouteImport } from './routes/learning'
-import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as OtherOpportunitiesRouteImport } from './routes/other-opportunities'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -34,6 +35,21 @@ import { Route as SignInRouteImport } from './routes/sign-in'
 import { Route as SubmitOpportunityRouteImport } from './routes/submit-opportunity'
 import { Route as TermsRouteImport } from './routes/terms'
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as AdminAuditLogsRouteImport } from './routes/admin/audit-logs'
+import { Route as AdminCareerRouteImport } from './routes/admin/career'
+import { Route as AdminCategoriesRouteImport } from './routes/admin/categories'
+import { Route as AdminLearningRouteImport } from './routes/admin/learning'
+import { Route as AdminOpportunitiesRouteImport } from './routes/admin/opportunities'
+import { Route as AdminOrganizationsRouteImport } from './routes/admin/organizations'
+import { Route as AdminResourcesRouteImport } from './routes/admin/resources'
+import { Route as AdminReviewRouteImport } from './routes/admin/review'
+import { Route as AdminRoadmapsRouteImport } from './routes/admin/roadmaps'
+import { Route as AdminSettingsRouteImport } from './routes/admin/settings'
+import { Route as AdminUsersRouteImport } from './routes/admin/users'
+import { Route as OpportunitiesIndexRouteImport } from './routes/opportunities/index'
+import { Route as OpportunitiesIdRouteImport } from './routes/opportunities/$id'
+import { Route as ApiAdminNameRouteImport } from './routes/api/admin/$name'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -47,6 +63,11 @@ const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CareerRoute = CareerRouteImport.update({
@@ -84,6 +105,11 @@ const HelpRoute = HelpRouteImport.update({
   path: '/help',
   getParentRoute: () => rootRouteImport,
 } as any)
+const InsightsRoute = InsightsRouteImport.update({
+  id: '/insights',
+  path: '/insights',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const InternshipsRoute = InternshipsRouteImport.update({
   id: '/internships',
   path: '/internships',
@@ -97,11 +123,6 @@ const JobsRoute = JobsRouteImport.update({
 const LearningRoute = LearningRouteImport.update({
   id: '/learning',
   path: '/learning',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const OpportunitiesRoute = OpportunitiesRouteImport.update({
-  id: '/opportunities',
-  path: '/opportunities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OtherOpportunitiesRoute = OtherOpportunitiesRouteImport.update({
@@ -159,9 +180,85 @@ const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
   path: '/dashboard',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAuditLogsRoute = AdminAuditLogsRouteImport.update({
+  id: '/audit-logs',
+  path: '/audit-logs',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCareerRoute = AdminCareerRouteImport.update({
+  id: '/career',
+  path: '/career',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminCategoriesRoute = AdminCategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminLearningRoute = AdminLearningRouteImport.update({
+  id: '/learning',
+  path: '/learning',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminOpportunitiesRoute = AdminOpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminOrganizationsRoute = AdminOrganizationsRouteImport.update({
+  id: '/organizations',
+  path: '/organizations',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminResourcesRoute = AdminResourcesRouteImport.update({
+  id: '/resources',
+  path: '/resources',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminReviewRoute = AdminReviewRouteImport.update({
+  id: '/review',
+  path: '/review',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminRoadmapsRoute = AdminRoadmapsRouteImport.update({
+  id: '/roadmaps',
+  path: '/roadmaps',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminUsersRoute = AdminUsersRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const OpportunitiesIndexRoute = OpportunitiesIndexRouteImport.update({
+  id: '/opportunities/',
+  path: '/opportunities/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesIdRoute = OpportunitiesIdRouteImport.update({
+  id: '/opportunities/$id',
+  path: '/opportunities/$id',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiAdminNameRoute = ApiAdminNameRouteImport.update({
+  id: '/api/admin/$name',
+  path: '/api/admin/$name',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
@@ -170,10 +267,10 @@ export interface FileRoutesByFullPath {
   '/forgot-password': typeof ForgotPasswordRoute
   '/grants': typeof GrantsRoute
   '/help': typeof HelpRoute
+  '/insights': typeof InsightsRoute
   '/internships': typeof InternshipsRoute
   '/jobs': typeof JobsRoute
   '/learning': typeof LearningRoute
-  '/opportunities': typeof OpportunitiesRoute
   '/other-opportunities': typeof OtherOpportunitiesRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
@@ -185,6 +282,21 @@ export interface FileRoutesByFullPath {
   '/submit-opportunity': typeof SubmitOpportunityRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/admin/audit-logs': typeof AdminAuditLogsRoute
+  '/admin/career': typeof AdminCareerRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/learning': typeof AdminLearningRoute
+  '/admin/opportunities': typeof AdminOpportunitiesRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/resources': typeof AdminResourcesRoute
+  '/admin/review': typeof AdminReviewRoute
+  '/admin/roadmaps': typeof AdminRoadmapsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/opportunities/$id': typeof OpportunitiesIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/opportunities/': typeof OpportunitiesIndexRoute
+  '/api/admin/$name': typeof ApiAdminNameRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -196,10 +308,10 @@ export interface FileRoutesByTo {
   '/forgot-password': typeof ForgotPasswordRoute
   '/grants': typeof GrantsRoute
   '/help': typeof HelpRoute
+  '/insights': typeof InsightsRoute
   '/internships': typeof InternshipsRoute
   '/jobs': typeof JobsRoute
   '/learning': typeof LearningRoute
-  '/opportunities': typeof OpportunitiesRoute
   '/other-opportunities': typeof OtherOpportunitiesRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
@@ -211,11 +323,27 @@ export interface FileRoutesByTo {
   '/submit-opportunity': typeof SubmitOpportunityRoute
   '/terms': typeof TermsRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
+  '/admin/audit-logs': typeof AdminAuditLogsRoute
+  '/admin/career': typeof AdminCareerRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/learning': typeof AdminLearningRoute
+  '/admin/opportunities': typeof AdminOpportunitiesRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/resources': typeof AdminResourcesRoute
+  '/admin/review': typeof AdminReviewRoute
+  '/admin/roadmaps': typeof AdminRoadmapsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/opportunities/$id': typeof OpportunitiesIdRoute
+  '/admin': typeof AdminIndexRoute
+  '/opportunities': typeof OpportunitiesIndexRoute
+  '/api/admin/$name': typeof ApiAdminNameRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/admin': typeof AdminRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/career': typeof CareerRoute
   '/contact': typeof ContactRoute
@@ -224,10 +352,10 @@ export interface FileRoutesById {
   '/forgot-password': typeof ForgotPasswordRoute
   '/grants': typeof GrantsRoute
   '/help': typeof HelpRoute
+  '/insights': typeof InsightsRoute
   '/internships': typeof InternshipsRoute
   '/jobs': typeof JobsRoute
   '/learning': typeof LearningRoute
-  '/opportunities': typeof OpportunitiesRoute
   '/other-opportunities': typeof OtherOpportunitiesRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
@@ -239,11 +367,27 @@ export interface FileRoutesById {
   '/submit-opportunity': typeof SubmitOpportunityRoute
   '/terms': typeof TermsRoute
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/admin/audit-logs': typeof AdminAuditLogsRoute
+  '/admin/career': typeof AdminCareerRoute
+  '/admin/categories': typeof AdminCategoriesRoute
+  '/admin/learning': typeof AdminLearningRoute
+  '/admin/opportunities': typeof AdminOpportunitiesRoute
+  '/admin/organizations': typeof AdminOrganizationsRoute
+  '/admin/resources': typeof AdminResourcesRoute
+  '/admin/review': typeof AdminReviewRoute
+  '/admin/roadmaps': typeof AdminRoadmapsRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/admin/users': typeof AdminUsersRoute
+  '/opportunities/$id': typeof OpportunitiesIdRoute
+  '/admin/': typeof AdminIndexRoute
+  '/opportunities/': typeof OpportunitiesIndexRoute
+  '/api/admin/$name': typeof ApiAdminNameRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/admin'
     | '/about'
     | '/career'
     | '/contact'
@@ -252,10 +396,10 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/grants'
     | '/help'
+    | '/insights'
     | '/internships'
     | '/jobs'
     | '/learning'
-    | '/opportunities'
     | '/other-opportunities'
     | '/privacy'
     | '/register'
@@ -267,6 +411,21 @@ export interface FileRouteTypes {
     | '/submit-opportunity'
     | '/terms'
     | '/dashboard'
+    | '/admin/audit-logs'
+    | '/admin/career'
+    | '/admin/categories'
+    | '/admin/learning'
+    | '/admin/opportunities'
+    | '/admin/organizations'
+    | '/admin/resources'
+    | '/admin/review'
+    | '/admin/roadmaps'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/opportunities/$id'
+    | '/admin/'
+    | '/opportunities/'
+    | '/api/admin/$name'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -278,10 +437,10 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/grants'
     | '/help'
+    | '/insights'
     | '/internships'
     | '/jobs'
     | '/learning'
-    | '/opportunities'
     | '/other-opportunities'
     | '/privacy'
     | '/register'
@@ -293,10 +452,26 @@ export interface FileRouteTypes {
     | '/submit-opportunity'
     | '/terms'
     | '/dashboard'
+    | '/admin/audit-logs'
+    | '/admin/career'
+    | '/admin/categories'
+    | '/admin/learning'
+    | '/admin/opportunities'
+    | '/admin/organizations'
+    | '/admin/resources'
+    | '/admin/review'
+    | '/admin/roadmaps'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/opportunities/$id'
+    | '/admin'
+    | '/opportunities'
+    | '/api/admin/$name'
   id:
     | '__root__'
     | '/'
     | '/_authenticated'
+    | '/admin'
     | '/about'
     | '/career'
     | '/contact'
@@ -305,10 +480,10 @@ export interface FileRouteTypes {
     | '/forgot-password'
     | '/grants'
     | '/help'
+    | '/insights'
     | '/internships'
     | '/jobs'
     | '/learning'
-    | '/opportunities'
     | '/other-opportunities'
     | '/privacy'
     | '/register'
@@ -320,11 +495,27 @@ export interface FileRouteTypes {
     | '/submit-opportunity'
     | '/terms'
     | '/_authenticated/dashboard'
+    | '/admin/audit-logs'
+    | '/admin/career'
+    | '/admin/categories'
+    | '/admin/learning'
+    | '/admin/opportunities'
+    | '/admin/organizations'
+    | '/admin/resources'
+    | '/admin/review'
+    | '/admin/roadmaps'
+    | '/admin/settings'
+    | '/admin/users'
+    | '/opportunities/$id'
+    | '/admin/'
+    | '/opportunities/'
+    | '/api/admin/$name'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   CareerRoute: typeof CareerRoute
   ContactRoute: typeof ContactRoute
@@ -333,10 +524,10 @@ export interface RootRouteChildren {
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   GrantsRoute: typeof GrantsRoute
   HelpRoute: typeof HelpRoute
+  InsightsRoute: typeof InsightsRoute
   InternshipsRoute: typeof InternshipsRoute
   JobsRoute: typeof JobsRoute
   LearningRoute: typeof LearningRoute
-  OpportunitiesRoute: typeof OpportunitiesRoute
   OtherOpportunitiesRoute: typeof OtherOpportunitiesRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
@@ -347,6 +538,9 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   SubmitOpportunityRoute: typeof SubmitOpportunityRoute
   TermsRoute: typeof TermsRoute
+  OpportunitiesIdRoute: typeof OpportunitiesIdRoute
+  OpportunitiesIndexRoute: typeof OpportunitiesIndexRoute
+  ApiAdminNameRoute: typeof ApiAdminNameRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -370,6 +564,13 @@ declare module '@tanstack/react-router' {
       path: '/about'
       fullPath: '/about'
       preLoaderRoute: typeof AboutRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/career': {
@@ -421,6 +622,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof HelpRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/insights': {
+      id: '/insights'
+      path: '/insights'
+      fullPath: '/insights'
+      preLoaderRoute: typeof InsightsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/internships': {
       id: '/internships'
       path: '/internships'
@@ -440,13 +648,6 @@ declare module '@tanstack/react-router' {
       path: '/learning'
       fullPath: '/learning'
       preLoaderRoute: typeof LearningRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/opportunities': {
-      id: '/opportunities'
-      path: '/opportunities'
-      fullPath: '/opportunities'
-      preLoaderRoute: typeof OpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/other-opportunities': {
@@ -526,6 +727,111 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedDashboardRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/audit-logs': {
+      id: '/admin/audit-logs'
+      path: '/audit-logs'
+      fullPath: '/admin/audit-logs'
+      preLoaderRoute: typeof AdminAuditLogsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/career': {
+      id: '/admin/career'
+      path: '/career'
+      fullPath: '/admin/career'
+      preLoaderRoute: typeof AdminCareerRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/categories': {
+      id: '/admin/categories'
+      path: '/categories'
+      fullPath: '/admin/categories'
+      preLoaderRoute: typeof AdminCategoriesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/learning': {
+      id: '/admin/learning'
+      path: '/learning'
+      fullPath: '/admin/learning'
+      preLoaderRoute: typeof AdminLearningRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/opportunities': {
+      id: '/admin/opportunities'
+      path: '/opportunities'
+      fullPath: '/admin/opportunities'
+      preLoaderRoute: typeof AdminOpportunitiesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/organizations': {
+      id: '/admin/organizations'
+      path: '/organizations'
+      fullPath: '/admin/organizations'
+      preLoaderRoute: typeof AdminOrganizationsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/resources': {
+      id: '/admin/resources'
+      path: '/resources'
+      fullPath: '/admin/resources'
+      preLoaderRoute: typeof AdminResourcesRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/review': {
+      id: '/admin/review'
+      path: '/review'
+      fullPath: '/admin/review'
+      preLoaderRoute: typeof AdminReviewRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/roadmaps': {
+      id: '/admin/roadmaps'
+      path: '/roadmaps'
+      fullPath: '/admin/roadmaps'
+      preLoaderRoute: typeof AdminRoadmapsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/opportunities/': {
+      id: '/opportunities/'
+      path: '/opportunities'
+      fullPath: '/opportunities/'
+      preLoaderRoute: typeof OpportunitiesIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities/$id': {
+      id: '/opportunities/$id'
+      path: '/opportunities/$id'
+      fullPath: '/opportunities/$id'
+      preLoaderRoute: typeof OpportunitiesIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/admin/$name': {
+      id: '/api/admin/$name'
+      path: '/api/admin/$name'
+      fullPath: '/api/admin/$name'
+      preLoaderRoute: typeof ApiAdminNameRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -540,9 +846,44 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
 const AuthenticatedRouteRouteWithChildren =
   AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
 
+interface AdminRouteRouteChildren {
+  AdminAuditLogsRoute: typeof AdminAuditLogsRoute
+  AdminCareerRoute: typeof AdminCareerRoute
+  AdminCategoriesRoute: typeof AdminCategoriesRoute
+  AdminLearningRoute: typeof AdminLearningRoute
+  AdminOpportunitiesRoute: typeof AdminOpportunitiesRoute
+  AdminOrganizationsRoute: typeof AdminOrganizationsRoute
+  AdminResourcesRoute: typeof AdminResourcesRoute
+  AdminReviewRoute: typeof AdminReviewRoute
+  AdminRoadmapsRoute: typeof AdminRoadmapsRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminUsersRoute: typeof AdminUsersRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAuditLogsRoute: AdminAuditLogsRoute,
+  AdminCareerRoute: AdminCareerRoute,
+  AdminCategoriesRoute: AdminCategoriesRoute,
+  AdminLearningRoute: AdminLearningRoute,
+  AdminOpportunitiesRoute: AdminOpportunitiesRoute,
+  AdminOrganizationsRoute: AdminOrganizationsRoute,
+  AdminResourcesRoute: AdminResourcesRoute,
+  AdminReviewRoute: AdminReviewRoute,
+  AdminRoadmapsRoute: AdminRoadmapsRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminUsersRoute: AdminUsersRoute,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   CareerRoute: CareerRoute,
   ContactRoute: ContactRoute,
@@ -551,10 +892,10 @@ const rootRouteChildren: RootRouteChildren = {
   ForgotPasswordRoute: ForgotPasswordRoute,
   GrantsRoute: GrantsRoute,
   HelpRoute: HelpRoute,
+  InsightsRoute: InsightsRoute,
   InternshipsRoute: InternshipsRoute,
   JobsRoute: JobsRoute,
   LearningRoute: LearningRoute,
-  OpportunitiesRoute: OpportunitiesRoute,
   OtherOpportunitiesRoute: OtherOpportunitiesRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
@@ -565,6 +906,9 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   SubmitOpportunityRoute: SubmitOpportunityRoute,
   TermsRoute: TermsRoute,
+  OpportunitiesIdRoute: OpportunitiesIdRoute,
+  OpportunitiesIndexRoute: OpportunitiesIndexRoute,
+  ApiAdminNameRoute: ApiAdminNameRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
