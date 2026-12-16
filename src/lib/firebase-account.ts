@@ -10,19 +10,9 @@ import {
   updatePassword as updateFirebasePassword,
   type User,
 } from "firebase/auth";
-import {
-  collection,
-  deleteDoc,
-  doc,
-  getDoc,
-  getDocs,
-  query,
-  serverTimestamp,
-  setDoc,
-  where,
-} from "firebase/firestore";
+import { get, ref, remove, serverTimestamp, set } from "firebase/database";
 import { auth, db } from "@/integrations/firebase/client";
-import { COLLECTIONS } from "@/integrations/firebase/collections";
+import { userDataPath, userPath } from "@/lib/rtdb-paths";
 import type { UserProfileDocument } from "@/integrations/firebase/schema";
 
 export type AuthSession = { user: User };
@@ -63,12 +53,11 @@ export async function getFirebaseRoles(currentUser: User): Promise<string[]> {
 }
 
 export async function getAccount() {
-  const { auth: firebaseAuth, db: firestore } = requireFirebase();
+  const { auth: firebaseAuth, db: database } = requireFirebase();
   const currentUser = firebaseAuth.currentUser;
   if (!currentUser) throw new Error("Please sign in again.");
-  const ref = doc(firestore, COLLECTIONS.users, currentUser.uid);
-  const snapshot = await getDoc(ref);
-  const profile = snapshot.data() as Partial<UserProfileDocument> | undefined;
+  const snapshot = await get(ref(database, userPath(currentUser.uid)));
+  const profile = snapshot.val() as Partial<UserProfileDocument> | null;
   return {
     profile: {
       full_name: profile?.fullName ?? currentUser.displayName ?? "",
@@ -81,46 +70,37 @@ export async function getAccount() {
 }
 
 export async function saveProfile(input: { full_name: string; country: string; bio: string }) {
-  const { auth: firebaseAuth, db: firestore } = requireFirebase();
+  const { auth: firebaseAuth, db: database } = requireFirebase();
   const currentUser = firebaseAuth.currentUser;
   if (!currentUser) throw new Error("Please sign in again.");
-  const ref = doc(firestore, COLLECTIONS.users, currentUser.uid);
-  const existing = await getDoc(ref);
-  const profile: Record<string, unknown> = {
+  const recordRef = ref(database, userPath(currentUser.uid));
+  const existing = await get(recordRef);
+  const existingProfile = existing.val() as Partial<UserProfileDocument> | null;
+  await set(recordRef, {
+    uid: currentUser.uid,
     fullName: input.full_name,
     country: input.country || null,
     bio: input.bio || null,
+    createdAt: existingProfile?.createdAt ?? serverTimestamp(),
     updatedAt: serverTimestamp(),
-  };
-  if (!existing.exists()) profile["createdAt"] = serverTimestamp();
-  await setDoc(ref, profile, { merge: true });
+  });
   return { ok: true };
 }
 
 async function deleteOwnedDocuments(uid: string) {
-  const { db: firestore } = requireFirebase();
-  const ownedCollections = [
-    COLLECTIONS.userPreferences,
-    COLLECTIONS.savedItems,
-    COLLECTIONS.applications,
-    COLLECTIONS.applicationNotes,
-    COLLECTIONS.notifications,
-  ];
-  for (const name of ownedCollections) {
-    const snapshot = await getDocs(query(collection(firestore, name), where("userId", "==", uid)));
-    await Promise.all(snapshot.docs.map((item) => deleteDoc(item.ref)));
-  }
+  const { db: database } = requireFirebase();
+  await remove(ref(database, userDataPath(uid)));
 }
 
 export async function deleteAccount(input: { confirm: "DELETE"; password: string }) {
-  const { auth: firebaseAuth, db: firestore } = requireFirebase();
+  const { auth: firebaseAuth, db: database } = requireFirebase();
   const currentUser = firebaseAuth.currentUser;
   if (!currentUser?.email) throw new Error("Please sign in again.");
   if (input.confirm !== "DELETE") throw new Error("Confirmation is required.");
   const credential = EmailAuthProvider.credential(currentUser.email, input.password);
   await reauthenticateWithCredential(currentUser, credential);
   await deleteOwnedDocuments(currentUser.uid);
-  await deleteDoc(doc(firestore, COLLECTIONS.users, currentUser.uid));
+  await remove(ref(database, userPath(currentUser.uid)));
   await currentUser.delete();
   return { ok: true };
 }
@@ -137,13 +117,14 @@ export async function signIn(email: string, password: string) {
 }
 
 export async function register(input: { name: string; email: string; password: string }) {
-  const { auth: firebaseAuth, db: firestore } = requireFirebase();
+  const { auth: firebaseAuth, db: database } = requireFirebase();
   const result = await createUserWithEmailAndPassword(
     firebaseAuth,
     input.email.trim(),
     input.password,
   );
-  await setDoc(doc(firestore, COLLECTIONS.users, result.user.uid), {
+  await set(ref(database, userPath(result.user.uid)), {
+    uid: result.user.uid,
     fullName: input.name.trim(),
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),

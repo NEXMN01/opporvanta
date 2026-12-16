@@ -1,4 +1,4 @@
-import type { Timestamp } from "firebase/firestore";
+export type RtdbTimestamp = string | number;
 
 export type PublicationStatus = "draft" | "pending_review" | "published" | "suspended" | "expired";
 export type VerificationStatus = "verified" | "under_review" | "unverified" | "reported";
@@ -11,8 +11,8 @@ export interface UserProfileDocument {
   education?: string[];
   skills?: string[];
   interests?: string[];
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: RtdbTimestamp;
+  updatedAt: RtdbTimestamp;
 }
 
 export interface OpportunityDocument {
@@ -33,19 +33,19 @@ export interface OpportunityDocument {
   requiredDocuments?: string[];
   benefits?: string[];
   compensation?: string;
-  openingDate?: Timestamp | null;
-  deadline?: Timestamp | null;
+  openingDate?: RtdbTimestamp | null;
+  deadline?: RtdbTimestamp | null;
   officialApplicationUrl: string;
   sourceUrl: string;
-  publishedAt?: Timestamp | null;
-  lastVerifiedAt?: Timestamp | null;
+  publishedAt?: RtdbTimestamp | null;
+  lastVerifiedAt?: RtdbTimestamp | null;
   verificationStatus: VerificationStatus;
   publicationStatus: PublicationStatus;
   visibility: "public" | "private";
   featured: boolean;
   createdBy: string;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: RtdbTimestamp;
+  updatedAt: RtdbTimestamp;
 }
 
 export interface ResourceDocument {
@@ -60,16 +60,16 @@ export interface ResourceDocument {
   verificationStatus: VerificationStatus;
   publicationStatus: PublicationStatus;
   visibility: "public" | "private";
-  lastVerifiedAt?: Timestamp | null;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  lastVerifiedAt?: RtdbTimestamp | null;
+  createdAt: RtdbTimestamp;
+  updatedAt: RtdbTimestamp;
 }
 
 export interface SavedItemDocument {
   userId: string;
   itemType: "opportunity" | "resource" | "course" | "roadmap";
   itemId: string;
-  createdAt: Timestamp;
+  createdAt: RtdbTimestamp;
 }
 
 export type ApplicationStatus =
@@ -89,12 +89,12 @@ export interface ApplicationDocument {
   title: string;
   organizationName?: string;
   status: ApplicationStatus;
-  appliedOn?: Timestamp | null;
-  personalDeadline?: Timestamp | null;
+  appliedOn?: RtdbTimestamp | null;
+  personalDeadline?: RtdbTimestamp | null;
   privateNotes?: string;
-  followUpAt?: Timestamp | null;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  followUpAt?: RtdbTimestamp | null;
+  createdAt: RtdbTimestamp;
+  updatedAt: RtdbTimestamp;
 }
 
 export interface OrganizationDocument {
@@ -104,6 +104,6 @@ export interface OrganizationDocument {
   description: string;
   verificationStatus: VerificationStatus;
   publicationStatus: PublicationStatus;
-  createdAt: Timestamp;
-  updatedAt: Timestamp;
+  createdAt: RtdbTimestamp;
+  updatedAt: RtdbTimestamp;
 }

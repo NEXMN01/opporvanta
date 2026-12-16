@@ -6,9 +6,15 @@ import {
   safeString,
   optionalString,
 } from "@/server/admin-auth";
-import { adminAuth, adminDb } from "@/server/firebase-admin";
-import type { DocumentSnapshot, QuerySnapshot } from "firebase-admin/firestore";
+import { adminAuth, adminRtdb } from "@/server/firebase-admin";
+import {
+  adminDb,
+  type AdminDocumentSnapshot,
+  type AdminQuerySnapshot,
+} from "@/server/rtdb-adapter";
+import { ref, remove, set } from "firebase-admin/database";
 import { canAssignRole, type AdminRole } from "@/lib/admin/roles";
+import { PUBLIC_OPPORTUNITIES_PATH, rtdbKey } from "@/lib/rtdb-paths";
 
 type Json = Record<string, unknown>;
 function ok(result: unknown) {
@@ -37,7 +43,7 @@ function ts(v: unknown): Date | null {
     return (v as { toDate: () => Date }).toDate();
   return null;
 }
-function docData(doc: DocumentSnapshot) {
+function docData(doc: AdminDocumentSnapshot) {
   const data = doc.data() || {};
   const out: Record<string, unknown> = { id: doc.id };
   for (const [k, v] of Object.entries(data)) {
@@ -52,6 +58,56 @@ function docData(doc: DocumentSnapshot) {
     else out[k] = v;
   }
   return out;
+}
+
+const PUBLIC_OPPORTUNITY_FIELDS = [
+  "id",
+  "title",
+  "slug",
+  "organizationName",
+  "category",
+  "country",
+  "shortDescription",
+  "description",
+  "deadline",
+  "openingDate",
+  "workArrangement",
+  "verificationStatus",
+  "latestVerificationId",
+  "featured",
+  "officialApplicationUrl",
+  "sourceUrl",
+  "eligibility",
+  "benefits",
+  "requirements",
+  "educationRequirements",
+  "experienceRequirements",
+  "requiredDocuments",
+  "compensation",
+  "publishedAt",
+  "lastVerifiedAt",
+  "geographicCoverage",
+  "publicationStatus",
+  "visibility",
+  "updatedAt",
+];
+
+async function syncPublicOpportunity(id: string) {
+  const snapshot = await adminDb().collection("opportunities").doc(id).get();
+  if (!snapshot.exists) {
+    await remove(ref(adminRtdb(), `${PUBLIC_OPPORTUNITIES_PATH}/${rtdbKey(id)}`));
+    return;
+  }
+  const data = docData(snapshot);
+  if (data["publicationStatus"] !== "published" || data["visibility"] !== "public") {
+    await remove(ref(adminRtdb(), `${PUBLIC_OPPORTUNITIES_PATH}/${rtdbKey(id)}`));
+    return;
+  }
+  const publicRecord: Record<string, unknown> = {};
+  for (const key of PUBLIC_OPPORTUNITY_FIELDS) {
+    if (key in data) publicRecord[key] = data[key];
+  }
+  await set(ref(adminRtdb(), `${PUBLIC_OPPORTUNITIES_PATH}/${rtdbKey(id)}`), publicRecord);
 }
 
 async function handle(name: string, request: Request) {
@@ -73,7 +129,7 @@ async function handle(name: string, request: Request) {
         .orderBy("createdAt", "desc")
         .limit(8)
         .get()
-        .catch(async () => ({ docs: [] }) as unknown as QuerySnapshot),
+        .catch(async () => ({ docs: [] }) as unknown as AdminQuerySnapshot),
     ]);
     const byStatus: Record<string, number> = {};
     let pendingReviews = 0;
@@ -653,7 +709,7 @@ async function handle(name: string, request: Request) {
     const arrangement = safeString(data["workArrangement"], 40);
     const sort = safeString(data["sort"], 30) || "newest";
     const now = new Date();
-    const snap = await db.collection("opportunities").get();
+    const snap = await db.collection(PUBLIC_OPPORTUNITIES_PATH).get();
     let items = snap.docs
       .map(docData)
       .filter((it) => it["publicationStatus"] === "published" && it["visibility"] === "public");
@@ -710,9 +766,9 @@ async function handle(name: string, request: Request) {
   if (name === "public-opportunity") {
     const id = safeString(data["id"], 120);
     const slug = safeString(data["slug"], 200);
-    let doc = id ? await db.collection("opportunities").doc(id).get() : null;
+    let doc = id ? await db.collection(PUBLIC_OPPORTUNITIES_PATH).doc(id).get() : null;
     if (!doc?.exists && slug) {
-      const s = await db.collection("opportunities").where("slug", "==", slug).limit(1).get();
+      const s = await db.collection(PUBLIC_OPPORTUNITIES_PATH).where("slug", "==", slug).limit(1).get();
       doc = s.docs[0] || null;
     }
     if (!doc || !doc.exists) return bad("Not found.", 404);

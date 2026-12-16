@@ -1,0 +1,197 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "public": {
+      "opportunities": {
+        ".read": true,
+        ".write": false,
+        ".indexOn": [
+          "slug",
+          "category",
+          "country",
+          "workArrangement",
+          "deadline",
+          "publishedAt",
+          "featured"
+        ],
+        "$id": {
+          ".validate": "newData.hasChildren(['id', 'title', 'slug', 'organizationName', 'publicationStatus', 'visibility']) && newData.child('publicationStatus').val() === 'published' && newData.child('visibility').val() === 'public'"
+        }
+      },
+      "insights": {
+        ".read": true,
+        ".write": false
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && (auth.uid === $uid || auth.token.role === 'super_admin' || auth.token.role === 'administrator')",
+        ".write": "auth != null && auth.uid === $uid && !newData.hasChild('role') && !newData.hasChild('roles') && !newData.hasChild('isAdmin') && !newData.hasChild('permissions')",
+        ".validate": "newData.hasChildren(['uid', 'fullName', 'createdAt', 'updatedAt'])",
+        "uid": {
+          ".validate": "newData.val() === auth.uid"
+        }
+      }
+    },
+    "userData": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "savedItems": {
+          "$itemType": {
+            "$itemId": {
+              ".validate": "newData.hasChildren(['userId', 'itemType', 'itemId', 'createdAt']) && newData.child('userId').val() === auth.uid && newData.child('itemType').val() === $itemType && newData.child('itemId').val() === $itemId"
+            }
+          }
+        },
+        "applications": {
+          "$applicationId": {
+            ".validate": "newData.hasChildren(['userId', 'title', 'status', 'createdAt', 'updatedAt']) && newData.child('userId').val() === auth.uid"
+          }
+        },
+        "applicationNotes": {
+          "$noteId": {
+            ".validate": "newData.hasChildren(['userId', 'createdAt', 'updatedAt']) && newData.child('userId').val() === auth.uid"
+          }
+        },
+        "notifications": {
+          "$notificationId": {
+            ".validate": "newData.hasChildren(['userId', 'createdAt']) && newData.child('userId').val() === auth.uid"
+          }
+        },
+        "userPreferences": {
+          ".validate": "newData.child('userId').val() === auth.uid"
+        }
+      }
+    },
+    "opportunityReports": {
+      ".indexOn": [
+        "reporterId",
+        "status",
+        "opportunityId"
+      ],
+      "$reportId": {
+        ".read": "auth != null && (data.child('reporterId').val() === auth.uid || auth.token.role === 'super_admin' || auth.token.role === 'administrator' || auth.token.role === 'opportunity_reviewer')",
+        ".write": "auth != null && !data.exists() && newData.child('reporterId').val() === auth.uid && newData.child('status').val() === 'open' && newData.child('createdAt').val() <= now && newData.child('createdAt').val() > now - 86400000 && !newData.hasChild('decision') && !newData.hasChild('resolutionNote') && !newData.hasChild('resolvedBy')",
+        ".validate": "newData.hasChildren(['opportunityId', 'reason', 'details', 'reporterId', 'status', 'createdAt'])"
+      }
+    },
+    "userRoles": {
+      ".read": "auth != null && (auth.token.role === 'super_admin' || auth.token.role === 'administrator')",
+      ".write": false
+    },
+    "auditLogs": {
+      ".read": "auth != null && auth.token.role === 'super_admin'",
+      ".write": false,
+      ".indexOn": [
+        "createdAt",
+        "action",
+        "targetType"
+      ]
+    },
+    "opportunities": {
+      ".read": false,
+      ".write": false,
+      ".indexOn": [
+        "slug",
+        "publicationStatus",
+        "visibility",
+        "category",
+        "country",
+        "workArrangement",
+        "deadline",
+        "updatedAt"
+      ]
+    },
+    "opportunityVerifications": {
+      ".read": false,
+      ".write": false,
+      ".indexOn": [
+        "opportunityId",
+        "status",
+        "createdAt"
+      ]
+    },
+    "organizations": {
+      ".read": false,
+      ".write": false
+    },
+    "organizationMembers": {
+      ".read": false,
+      ".write": false
+    },
+    "organizationSubmissions": {
+      ".read": false,
+      ".write": false
+    },
+    "opportunityCategories": {
+      ".read": false,
+      ".write": false
+    },
+    "opportunitySources": {
+      ".read": false,
+      ".write": false
+    },
+    "resources": {
+      ".read": false,
+      ".write": false
+    },
+    "resourceCategories": {
+      ".read": false,
+      ".write": false
+    },
+    "learningPlatforms": {
+      ".read": false,
+      ".write": false
+    },
+    "courses": {
+      ".read": false,
+      ".write": false
+    },
+    "educationalVideos": {
+      ".read": false,
+      ".write": false
+    },
+    "roadmaps": {
+      ".read": false,
+      ".write": false
+    },
+    "roadmapStages": {
+      ".read": false,
+      ".write": false
+    },
+    "roadmapResources": {
+      ".read": false,
+      ".write": false
+    },
+    "careerGuides": {
+      ".read": false,
+      ".write": false
+    },
+    "careerTemplates": {
+      ".read": false,
+      ".write": false
+    },
+    "careerArticles": {
+      ".read": false,
+      ".write": false
+    },
+    "contentReviews": {
+      ".read": false,
+      ".write": false
+    },
+    "newsletterSubscribers": {
+      ".read": false,
+      ".write": false
+    },
+    "siteSettings": {
+      ".read": false,
+      ".write": false
+    },
+    "sponsoredListings": {
+      ".read": false,
+      ".write": false
+    }
+  }
+}

@@ -1,10 +1,9 @@
 /**
- * Canonical Firestore collection names.
+ * Canonical Realtime Database top-level keys.
  *
- * Keep these names aligned with docs/FIREBASE_ARCHITECTURE.md. Collections
- * containing roles, audit records, newsletter subscribers, reviews, or
- * verification evidence are trusted-server-only; a constant does not grant
- * client access (Firestore Rules remain authoritative).
+ * Keep these names aligned with database.rules.json. Keys containing roles,
+ * audit records, newsletter subscribers, reviews, or verification evidence are
+ * trusted-server-only; a constant does not grant client access.
  */
 export const COLLECTIONS = {
   users: "users",

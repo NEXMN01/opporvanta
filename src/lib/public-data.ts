@@ -1,18 +1,6 @@
-﻿import {
-  collection,
-  getDocs,
-  getDoc,
-  doc,
-  query,
-  where,
-  orderBy,
-  limit,
-  addDoc,
-  serverTimestamp,
-  Timestamp,
-} from "firebase/firestore";
-import { db } from "@/integrations/firebase/client";
-import { COLLECTIONS } from "@/integrations/firebase/collections";
+﻿import { equalTo, get, limitToFirst, orderByChild, push, query, ref, serverTimestamp } from "firebase/database";
+import { auth, db } from "@/integrations/firebase/client";
+import { PUBLIC_OPPORTUNITIES_PATH, publicOpportunityPath, rtdbKey } from "@/lib/rtdb-paths";
 
 export type PublicOpportunity = {
   id: string;
@@ -47,6 +35,7 @@ export type PublicOpportunity = {
 function toIso(v: unknown): string | undefined {
   if (!v) return undefined;
   if (typeof v === "string") return v;
+  if (typeof v === "number" && Number.isFinite(v)) return new Date(v).toISOString();
   if (v instanceof Date) return v.toISOString();
   if (
     v &&
@@ -98,17 +87,21 @@ function mapOpp(id: string, data: Record<string, unknown>): PublicOpportunity {
   };
 }
 
+function recordMap(value: unknown): Record<string, Record<string, unknown>> {
+  if (!value || typeof value !== "object") return {};
+  return value as Record<string, Record<string, unknown>>;
+}
+
+function isPublic(data: Record<string, unknown>): boolean {
+  return data["publicationStatus"] === "published" && data["visibility"] === "public";
+}
+
 export async function fetchPublishedOpportunities(): Promise<PublicOpportunity[]> {
   if (!db) throw new Error("Firebase is not configured.");
-  // Rules allow read only when publicationStatus==published && visibility==public.
-  const q = query(
-    collection(db, COLLECTIONS.opportunities),
-    where("publicationStatus", "==", "published"),
-    where("visibility", "==", "public"),
-  );
-  const snap = await getDocs(q);
-  return snap.docs
-    .map((d) => mapOpp(d.id, d.data() as Record<string, unknown>))
+  const snapshot = await get(ref(db, PUBLIC_OPPORTUNITIES_PATH));
+  return Object.entries(recordMap(snapshot.val()))
+    .filter(([, data]) => isPublic(data))
+    .map(([id, data]) => mapOpp(id, data))
     .sort((a, b) =>
       String(b.publishedAt || b.openingDate || "").localeCompare(
         String(a.publishedAt || a.openingDate || ""),
@@ -120,43 +113,20 @@ export async function fetchPublishedOpportunityBySlugOrId(
   idOrSlug: string,
 ): Promise<PublicOpportunity | null> {
   if (!db) throw new Error("Firebase is not configured.");
-  // try id
-  const byId = await getDoc(doc(db, COLLECTIONS.opportunities, idOrSlug));
-  if (byId.exists()) {
-    const data = byId.data() as Record<string, unknown>;
-    if (data["publicationStatus"] === "published" && data["visibility"] === "public")
-      return mapOpp(byId.id, data);
-  }
-  const q = query(
-    collection(db, COLLECTIONS.opportunities),
-    where("slug", "==", idOrSlug),
-    where("publicationStatus", "==", "published"),
-    where("visibility", "==", "public"),
-    limit(1),
-  );
-  const snap = await getDocs(q);
-  const d = snap.docs[0];
-  if (!d) return null;
-  return mapOpp(d.id, d.data() as Record<string, unknown>);
-}
-
-export async function fetchVerification(verificationId: string) {
-  if (!db) return null;
+  let direct: Record<string, unknown> | null = null;
   try {
-    const snap = await getDoc(doc(db, COLLECTIONS.opportunityVerifications, verificationId));
-    if (!snap.exists()) return null;
-    const d = snap.data() as Record<string, unknown>;
-    return {
-      id: snap.id,
-      status: String(d["status"] || ""),
-      dateChecked: toIso(d["dateChecked"]),
-      sourceOrganization: String(d["sourceOrganization"] || ""),
-      originalUrl: String(d["originalUrl"] || ""),
-      notes: String(d["notes"] || ""),
-    };
+    const snapshot = await get(ref(db, publicOpportunityPath(rtdbKey(idOrSlug))));
+    direct = snapshot.val() as Record<string, unknown> | null;
   } catch {
-    return null;
-  } // rules may deny; treat as unavailable
+    direct = null;
+  }
+  if (direct && isPublic(direct)) return mapOpp(rtdbKey(idOrSlug), direct);
+  const bySlug = await get(
+    query(ref(db, PUBLIC_OPPORTUNITIES_PATH), orderByChild("slug"), equalTo(idOrSlug), limitToFirst(1)),
+  );
+  const match = Object.entries(recordMap(bySlug.val())).find(([, data]) => isPublic(data));
+  if (!match) return null;
+  return mapOpp(match[0], match[1]);
 }
 
 export async function submitOpportunityReport(input: {
@@ -166,7 +136,10 @@ export async function submitOpportunityReport(input: {
   reporterId: string;
   email?: string;
 }) {
-  if (!db) throw new Error("Firebase is not configured.");
+  if (!db || !auth) throw new Error("Firebase is not configured.");
+  const currentUser = auth.currentUser;
+  if (!currentUser) throw new Error("Please sign in to report an issue.");
+  if (currentUser.uid !== input.reporterId) throw new Error("Please sign in again.");
   const allowed = new Set([
     "fake",
     "payment",
@@ -181,7 +154,6 @@ export async function submitOpportunityReport(input: {
   if (!allowed.has(input.reason)) throw new Error("Select a reason.");
   if (input.details.trim().length < 10)
     throw new Error("Please provide details (at least 10 characters).");
-  // basic client-side throttle guard (server/rules still authoritative for auth)
   const key = `report_times_${input.reporterId}`;
   const now = Date.now();
   const times = (JSON.parse(localStorage.getItem(key) || "[]") as number[]).filter(
@@ -189,7 +161,7 @@ export async function submitOpportunityReport(input: {
   );
   if (times.length >= 3)
     throw new Error("Too many reports submitted recently. Please try again later.");
-  await addDoc(collection(db, COLLECTIONS.opportunityReports), {
+  await push(ref(db, "opportunityReports"), {
     opportunityId: input.opportunityId,
     reason: input.reason,
     details: input.details.trim().slice(0, 2000),

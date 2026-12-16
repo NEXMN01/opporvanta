@@ -1,4 +1,5 @@
-﻿import { adminAuth, adminDb } from "./firebase-admin";
+﻿import { adminAuth } from "./firebase-admin";
+import { adminDb } from "./rtdb-adapter";
 import { canAccessAdmin, isAdminRole, type AdminRole } from "@/lib/admin/roles";
 
 export type AdminActor = { uid: string; email: string; role: AdminRole };

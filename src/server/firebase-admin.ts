@@ -1,6 +1,6 @@
 ﻿import { cert, getApp, getApps, initializeApp, type App } from "firebase-admin/app";
 import { getAuth } from "firebase-admin/auth";
-import { getFirestore } from "firebase-admin/firestore";
+import { getDatabase, type Database } from "firebase-admin/database";
 
 function getServiceAccount() {
   const json = process.env["FIREBASE_SERVICE_ACCOUNT_JSON"];
@@ -23,15 +23,25 @@ function getServiceAccount() {
   return null;
 }
 
+function getDatabaseUrl() {
+  return (
+    process.env["FIREBASE_DATABASE_URL"] ||
+    process.env["VITE_FIREBASE_DATABASE_URL"] ||
+    "https://opporvanta-default-rtdb.firebaseio.com"
+  );
+}
+
 export function getAdminApp(): App {
   const existing = getApps();
   if (existing.length) return getApp();
+  const databaseURL = getDatabaseUrl();
   const serviceAccount = getServiceAccount();
-  if (serviceAccount) return initializeApp({ credential: cert(serviceAccount) });
-  // Falls back to Application Default Credentials when available (e.g. emulator/hosting env).
-  const projectId = process.env["FIREBASE_PROJECT_ID"] || process.env["VITE_FIREBASE_PROJECT_ID"];
-  return initializeApp(projectId ? { projectId } : undefined);
+  if (serviceAccount)
+    return initializeApp({ credential: cert(serviceAccount), databaseURL });
+  const projectId =
+    process.env["FIREBASE_PROJECT_ID"] || process.env["VITE_FIREBASE_PROJECT_ID"];
+  return initializeApp({ projectId, databaseURL });
 }
 
 export const adminAuth = () => getAuth(getAdminApp());
-export const adminDb = () => getFirestore(getAdminApp());
+export const adminRtdb = (): Database => getDatabase(getAdminApp());

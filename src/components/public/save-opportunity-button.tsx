@@ -3,16 +3,8 @@ import { Button } from "@/components/ui/button";
 import { Bookmark } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { db } from "@/integrations/firebase/client";
-import {
-  addDoc,
-  collection,
-  deleteDoc,
-  getDocs,
-  query,
-  where,
-  serverTimestamp,
-} from "firebase/firestore";
-import { COLLECTIONS } from "@/integrations/firebase/collections";
+import { get, ref, remove, serverTimestamp, set } from "firebase/database";
+import { savedItemPath } from "@/lib/rtdb-paths";
 import { Link } from "@tanstack/react-router";
 
 export function SaveOpportunityButton({ opportunityId }: { opportunityId: string }) {
@@ -25,18 +17,13 @@ export function SaveOpportunityButton({ opportunityId }: { opportunityId: string
     setSaving(true);
     setMsg("");
     try {
-      const q = query(
-        collection(db, COLLECTIONS.savedItems),
-        where("userId", "==", session.user.uid),
-        where("itemId", "==", opportunityId),
-        where("itemType", "==", "opportunity"),
-      );
-      const snap = await getDocs(q);
-      if (!snap.empty) {
-        await Promise.all(snap.docs.map((d) => deleteDoc(d.ref)));
+      const itemRef = ref(db, savedItemPath(session.user.uid, opportunityId));
+      const snapshot = await get(itemRef);
+      if (snapshot.exists()) {
+        await remove(itemRef);
         setMsg("Removed from saved items.");
       } else {
-        await addDoc(collection(db, COLLECTIONS.savedItems), {
+        await set(itemRef, {
           userId: session.user.uid,
           itemType: "opportunity",
           itemId: opportunityId,
