@@ -94,9 +94,7 @@ function querySnapshot(snapshot: DataSnapshot): AdminQuerySnapshot {
   if (!value || typeof value !== "object") return { docs: [], size: 0, empty: true };
   const docs = Object.entries(value as Record<string, unknown>)
     .filter(([, item]) => item !== null && item !== undefined)
-    .map(([id, item]) =>
-      documentSnapshot(id, { val: () => item } as unknown as DataSnapshot),
-    );
+    .map(([id, item]) => documentSnapshot(id, { val: () => item } as unknown as DataSnapshot));
   return { docs, size: docs.length, empty: docs.length === 0 };
 }
 

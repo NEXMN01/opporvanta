@@ -36,10 +36,8 @@ export function getAdminApp(): App {
   if (existing.length) return getApp();
   const databaseURL = getDatabaseUrl();
   const serviceAccount = getServiceAccount();
-  if (serviceAccount)
-    return initializeApp({ credential: cert(serviceAccount), databaseURL });
-  const projectId =
-    process.env["FIREBASE_PROJECT_ID"] || process.env["VITE_FIREBASE_PROJECT_ID"];
+  if (serviceAccount) return initializeApp({ credential: cert(serviceAccount), databaseURL });
+  const projectId = process.env["FIREBASE_PROJECT_ID"] || process.env["VITE_FIREBASE_PROJECT_ID"];
   return initializeApp({ projectId, databaseURL });
 }
 

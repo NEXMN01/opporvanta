@@ -4,6 +4,7 @@ export function rtdbKey(value: string): string {
     !value ||
     value.length > 128 ||
     forbidden.some((character) => value.includes(character)) ||
+    // eslint-disable-next-line no-control-regex -- Intentionally rejects control characters in Firebase paths.
     /[\u0000-\u001F\u007F]/.test(value)
   )
     throw new Error("Invalid identifier.");

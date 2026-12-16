@@ -51,16 +51,20 @@ Role/access matrix (intended/enforced server-side):
 
 ## Verification status
 
-- 
+-
+
 pm run lint passed (7 existing warnings in generated UI/hook files; 0 errors).
-- 
+-
+
 pm run test passed (3 files, 22 tests) — existing public/auth/routing tests.
-- 
+-
+
 pm run build passed (production build).
+
 - NOT run (blocked): real Firebase emulator/role-matrix tests for admin API + Firestore rules, because no Firebase Admin service-account credentials were provided in the environment (only web client config was provided). Admin server endpoints require server credentials.
 - NOT run: Firestore rules deployment.
-- NOT run: signed-in role E2E against live Firebase (requires running app + configured admin claim for 
-iyomahoromoise@gmail.com and server creds).
+- NOT run: signed-in role E2E against live Firebase (requires running app + configured admin claim for
+  iyomahoromoise@gmail.com and server creds).
 
 ## Part B status
 
@@ -78,6 +82,7 @@ iyomahoromoise@gmail.com and server creds).
 ## Phase 4 Part B - Public dashboard + public pages (code built)
 
 Built:
+
 - Public opportunity pages wired to real Firestore published records (publicationStatus=published, visibility=public) with rules enforcement: /opportunities, /jobs, /scholarships, /internships, /fellowships, /grants, /other-opportunities.
 - Real search/filter/sort/pagination: keyword, country, category, work arrangement, sort (newest/deadline), URL q preserved, clear filters, loading/error/empty states.
 - Opportunity detail /opportunities/$id: real fields with Not specified fallback, official application/source links, verification label (Verified only when recorded verification exists), disclaimer, report button, save/unsave for signed-in users.

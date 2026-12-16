@@ -24,6 +24,7 @@ import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as InternshipsRouteImport } from './routes/internships'
 import { Route as JobsRouteImport } from './routes/jobs'
 import { Route as LearningRouteImport } from './routes/learning'
+import { Route as OpportunitiesRouteImport } from './routes/opportunities'
 import { Route as OtherOpportunitiesRouteImport } from './routes/other-opportunities'
 import { Route as PrivacyRouteImport } from './routes/privacy'
 import { Route as RegisterRouteImport } from './routes/register'
@@ -123,6 +124,11 @@ const JobsRoute = JobsRouteImport.update({
 const LearningRoute = LearningRouteImport.update({
   id: '/learning',
   path: '/learning',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const OpportunitiesRoute = OpportunitiesRouteImport.update({
+  id: '/opportunities',
+  path: '/opportunities',
   getParentRoute: () => rootRouteImport,
 } as any)
 const OtherOpportunitiesRoute = OtherOpportunitiesRouteImport.update({
@@ -241,14 +247,14 @@ const AdminUsersRoute = AdminUsersRouteImport.update({
   getParentRoute: () => AdminRouteRoute,
 } as any)
 const OpportunitiesIndexRoute = OpportunitiesIndexRouteImport.update({
-  id: '/opportunities/',
-  path: '/opportunities/',
-  getParentRoute: () => rootRouteImport,
+  id: '/',
+  path: '/',
+  getParentRoute: () => OpportunitiesRoute,
 } as any)
 const OpportunitiesIdRoute = OpportunitiesIdRouteImport.update({
-  id: '/opportunities/$id',
-  path: '/opportunities/$id',
-  getParentRoute: () => rootRouteImport,
+  id: '/$id',
+  path: '/$id',
+  getParentRoute: () => OpportunitiesRoute,
 } as any)
 const ApiAdminNameRoute = ApiAdminNameRouteImport.update({
   id: '/api/admin/$name',
@@ -271,6 +277,7 @@ export interface FileRoutesByFullPath {
   '/internships': typeof InternshipsRoute
   '/jobs': typeof JobsRoute
   '/learning': typeof LearningRoute
+  '/opportunities': typeof OpportunitiesRouteWithChildren
   '/other-opportunities': typeof OtherOpportunitiesRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
@@ -356,6 +363,7 @@ export interface FileRoutesById {
   '/internships': typeof InternshipsRoute
   '/jobs': typeof JobsRoute
   '/learning': typeof LearningRoute
+  '/opportunities': typeof OpportunitiesRouteWithChildren
   '/other-opportunities': typeof OtherOpportunitiesRoute
   '/privacy': typeof PrivacyRoute
   '/register': typeof RegisterRoute
@@ -400,6 +408,7 @@ export interface FileRouteTypes {
     | '/internships'
     | '/jobs'
     | '/learning'
+    | '/opportunities'
     | '/other-opportunities'
     | '/privacy'
     | '/register'
@@ -484,6 +493,7 @@ export interface FileRouteTypes {
     | '/internships'
     | '/jobs'
     | '/learning'
+    | '/opportunities'
     | '/other-opportunities'
     | '/privacy'
     | '/register'
@@ -528,6 +538,7 @@ export interface RootRouteChildren {
   InternshipsRoute: typeof InternshipsRoute
   JobsRoute: typeof JobsRoute
   LearningRoute: typeof LearningRoute
+  OpportunitiesRoute: typeof OpportunitiesRouteWithChildren
   OtherOpportunitiesRoute: typeof OtherOpportunitiesRoute
   PrivacyRoute: typeof PrivacyRoute
   RegisterRoute: typeof RegisterRoute
@@ -538,8 +549,6 @@ export interface RootRouteChildren {
   SignInRoute: typeof SignInRoute
   SubmitOpportunityRoute: typeof SubmitOpportunityRoute
   TermsRoute: typeof TermsRoute
-  OpportunitiesIdRoute: typeof OpportunitiesIdRoute
-  OpportunitiesIndexRoute: typeof OpportunitiesIndexRoute
   ApiAdminNameRoute: typeof ApiAdminNameRoute
 }
 
@@ -648,6 +657,13 @@ declare module '@tanstack/react-router' {
       path: '/learning'
       fullPath: '/learning'
       preLoaderRoute: typeof LearningRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/opportunities': {
+      id: '/opportunities'
+      path: '/opportunities'
+      fullPath: '/opportunities'
+      preLoaderRoute: typeof OpportunitiesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/other-opportunities': {
@@ -813,17 +829,17 @@ declare module '@tanstack/react-router' {
     }
     '/opportunities/': {
       id: '/opportunities/'
-      path: '/opportunities'
+      path: '/'
       fullPath: '/opportunities/'
       preLoaderRoute: typeof OpportunitiesIndexRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OpportunitiesRoute
     }
     '/opportunities/$id': {
       id: '/opportunities/$id'
-      path: '/opportunities/$id'
+      path: '/$id'
       fullPath: '/opportunities/$id'
       preLoaderRoute: typeof OpportunitiesIdRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof OpportunitiesRoute
     }
     '/api/admin/$name': {
       id: '/api/admin/$name'
@@ -880,6 +896,20 @@ const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
   AdminRouteRouteChildren,
 )
 
+interface OpportunitiesRouteChildren {
+  OpportunitiesIdRoute: typeof OpportunitiesIdRoute
+  OpportunitiesIndexRoute: typeof OpportunitiesIndexRoute
+}
+
+const OpportunitiesRouteChildren: OpportunitiesRouteChildren = {
+  OpportunitiesIdRoute: OpportunitiesIdRoute,
+  OpportunitiesIndexRoute: OpportunitiesIndexRoute,
+}
+
+const OpportunitiesRouteWithChildren = OpportunitiesRoute._addFileChildren(
+  OpportunitiesRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
@@ -896,6 +926,7 @@ const rootRouteChildren: RootRouteChildren = {
   InternshipsRoute: InternshipsRoute,
   JobsRoute: JobsRoute,
   LearningRoute: LearningRoute,
+  OpportunitiesRoute: OpportunitiesRouteWithChildren,
   OtherOpportunitiesRoute: OtherOpportunitiesRoute,
   PrivacyRoute: PrivacyRoute,
   RegisterRoute: RegisterRoute,
@@ -906,8 +937,6 @@ const rootRouteChildren: RootRouteChildren = {
   SignInRoute: SignInRoute,
   SubmitOpportunityRoute: SubmitOpportunityRoute,
   TermsRoute: TermsRoute,
-  OpportunitiesIdRoute: OpportunitiesIdRoute,
-  OpportunitiesIndexRoute: OpportunitiesIndexRoute,
   ApiAdminNameRoute: ApiAdminNameRoute,
 }
 export const routeTree = rootRouteImport

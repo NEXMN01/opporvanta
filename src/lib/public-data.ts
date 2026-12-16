@@ -1,4 +1,13 @@
-﻿import { equalTo, get, limitToFirst, orderByChild, push, query, ref, serverTimestamp } from "firebase/database";
+﻿import {
+  equalTo,
+  get,
+  limitToFirst,
+  orderByChild,
+  push,
+  query,
+  ref,
+  serverTimestamp,
+} from "firebase/database";
 import { auth, db } from "@/integrations/firebase/client";
 import { PUBLIC_OPPORTUNITIES_PATH, publicOpportunityPath, rtdbKey } from "@/lib/rtdb-paths";
 
@@ -122,7 +131,12 @@ export async function fetchPublishedOpportunityBySlugOrId(
   }
   if (direct && isPublic(direct)) return mapOpp(rtdbKey(idOrSlug), direct);
   const bySlug = await get(
-    query(ref(db, PUBLIC_OPPORTUNITIES_PATH), orderByChild("slug"), equalTo(idOrSlug), limitToFirst(1)),
+    query(
+      ref(db, PUBLIC_OPPORTUNITIES_PATH),
+      orderByChild("slug"),
+      equalTo(idOrSlug),
+      limitToFirst(1),
+    ),
   );
   const match = Object.entries(recordMap(bySlug.val())).find(([, data]) => isPublic(data));
   if (!match) return null;

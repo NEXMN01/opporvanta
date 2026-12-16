@@ -66,11 +66,7 @@
       }
     },
     "opportunityReports": {
-      ".indexOn": [
-        "reporterId",
-        "status",
-        "opportunityId"
-      ],
+      ".indexOn": ["reporterId", "status", "opportunityId"],
       "$reportId": {
         ".read": "auth != null && (data.child('reporterId').val() === auth.uid || auth.token.role === 'super_admin' || auth.token.role === 'administrator' || auth.token.role === 'opportunity_reviewer')",
         ".write": "auth != null && !data.exists() && newData.child('reporterId').val() === auth.uid && newData.child('status').val() === 'open' && newData.child('createdAt').val() <= now && newData.child('createdAt').val() > now - 86400000 && !newData.hasChild('decision') && !newData.hasChild('resolutionNote') && !newData.hasChild('resolvedBy')",
@@ -84,11 +80,7 @@
     "auditLogs": {
       ".read": "auth != null && auth.token.role === 'super_admin'",
       ".write": false,
-      ".indexOn": [
-        "createdAt",
-        "action",
-        "targetType"
-      ]
+      ".indexOn": ["createdAt", "action", "targetType"]
     },
     "opportunities": {
       ".read": false,
@@ -107,11 +99,7 @@
     "opportunityVerifications": {
       ".read": false,
       ".write": false,
-      ".indexOn": [
-        "opportunityId",
-        "status",
-        "createdAt"
-      ]
+      ".indexOn": ["opportunityId", "status", "createdAt"]
     },
     "organizations": {
       ".read": false,

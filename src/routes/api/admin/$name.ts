@@ -768,7 +768,11 @@ async function handle(name: string, request: Request) {
     const slug = safeString(data["slug"], 200);
     let doc = id ? await db.collection(PUBLIC_OPPORTUNITIES_PATH).doc(id).get() : null;
     if (!doc?.exists && slug) {
-      const s = await db.collection(PUBLIC_OPPORTUNITIES_PATH).where("slug", "==", slug).limit(1).get();
+      const s = await db
+        .collection(PUBLIC_OPPORTUNITIES_PATH)
+        .where("slug", "==", slug)
+        .limit(1)
+        .get();
       doc = s.docs[0] || null;
     }
     if (!doc || !doc.exists) return bad("Not found.", 404);
